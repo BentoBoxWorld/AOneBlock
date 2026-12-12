@@ -18,6 +18,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import org.bukkit.Chunk;
@@ -26,6 +27,9 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
 import org.mockito.ArgumentCaptor;
 
 import net.kyori.adventure.text.Component;
@@ -63,6 +67,8 @@ public class HoloListenerTest extends CommonTestSetup {
     private @NonNull OneBlockIslands is;
     @Mock
     private @NonNull OneBlockPhase phase;
+    @Mock
+    private PersistentDataContainer pdc;
 
 
     /**
@@ -98,6 +104,11 @@ public class HoloListenerTest extends CommonTestSetup {
         Collection<Entity> entities = List.of(nonHolo , hologram);
         // Get entities
         when(hologram.getType()).thenReturn(EntityType.TEXT_DISPLAY);
+        when(hologram.getPersistentDataContainer()).thenReturn(pdc);
+        when(hologram.getLocation()).thenReturn(location);
+        when(addon.inWorld(world)).thenReturn(true);
+        when(addon.getIslands()).thenReturn(im);
+        when(im.getIslandAt(location)).thenReturn(Optional.of(island));
         when(world.getNearbyEntities(any(Location.class), anyDouble(), anyDouble(), anyDouble())).thenReturn(entities);
         
         // Player and translations
@@ -262,6 +273,85 @@ public class HoloListenerTest extends CommonTestSetup {
         Component c = displayed("\u00a7aWelcome");
         assertEquals("Welcome", PlainTextComponentSerializer.plainText().serialize(c));
         assertTrue(LegacyComponentSerializer.legacySection().serialize(c).contains("\u00a7a"));
+    }
+
+    /**
+     * A hologram whose timed removal failed must be cleared the next time the block is broken.
+     */
+    @Test
+    void testProcessBlankRemovesStaleHologram() {
+        when(phase.getHologramLine(anyInt())).thenReturn(null);
+        when(is.getHologram()).thenReturn("");
+        hl.process(island, is, phase);
+        verify(hologram).remove();
+    }
+
+    /**
+     * A hologram that is still within its duration must not be removed by a block break.
+     */
+    @Test
+    void testProcessBlankKeepsActiveHologram() {
+        hl.setUp(island, is, true); // removes old one, then creates
+        when(is.getHologram()).thenReturn("");
+        hl.process(island, is, phase); // blank line
+        verify(hologram, times(1)).remove();
+    }
+
+    /**
+     * With no duration, holograms stay until replaced.
+     */
+    @Test
+    void testProcessBlankNoDurationKeepsHologram() {
+        settings.setHologramDuration(0);
+        when(phase.getHologramLine(anyInt())).thenReturn(null);
+        when(is.getHologram()).thenReturn("");
+        hl.process(island, is, phase);
+        verify(hologram, never()).remove();
+    }
+
+    /**
+     * Holograms are tagged so they can be recognised later.
+     */
+    @Test
+    void testCreatedHologramIsTagged() {
+        hl.setUp(island, is, true);
+        verify(pdc).set(HoloListener.HOLOGRAM_KEY, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    /**
+     * A tagged hologram that is not meant to be showing is removed when its chunk's entities load.
+     */
+    @Test
+    void testOnEntitiesLoadRemovesOrphan() {
+        when(pdc.has(HoloListener.HOLOGRAM_KEY, PersistentDataType.BYTE)).thenReturn(true);
+        Chunk chunk = mock(Chunk.class);
+        when(chunk.getWorld()).thenReturn(world);
+        hl.onEntitiesLoad(new EntitiesLoadEvent(chunk, List.of(hologram)));
+        verify(hologram).remove();
+    }
+
+    /**
+     * An active hologram is left alone when entities load.
+     */
+    @Test
+    void testOnEntitiesLoadKeepsActive() {
+        hl.setUp(island, is, true);
+        when(pdc.has(HoloListener.HOLOGRAM_KEY, PersistentDataType.BYTE)).thenReturn(true);
+        Chunk chunk = mock(Chunk.class);
+        when(chunk.getWorld()).thenReturn(world);
+        hl.onEntitiesLoad(new EntitiesLoadEvent(chunk, List.of(hologram)));
+        verify(hologram, times(1)).remove(); // only the removal before creation
+    }
+
+    /**
+     * Holograms made by others are left alone.
+     */
+    @Test
+    void testOnEntitiesLoadIgnoresUntagged() {
+        Chunk chunk = mock(Chunk.class);
+        when(chunk.getWorld()).thenReturn(world);
+        hl.onEntitiesLoad(new EntitiesLoadEvent(chunk, List.of(hologram)));
+        verify(hologram, never()).remove();
     }
 
 }

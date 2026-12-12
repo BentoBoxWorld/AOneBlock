@@ -1,10 +1,11 @@
 package world.bentobox.aoneblock.listeners;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Display.Billboard;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -12,6 +13,8 @@ import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 import org.eclipse.jdt.annotation.NonNull;
 
@@ -28,15 +31,25 @@ import world.bentobox.bentobox.database.objects.Island;
  */
 public class HoloListener implements Listener {
     private final AOneBlock addon;
-    private final Set<Location> activeHolograms;
+    /**
+     * Hologram locations that are currently meant to be showing, mapped to a token that identifies
+     * the hologram that was put there. A scheduled removal only fires if the token still matches,
+     * so an old timer can't remove a newer hologram early.
+     */
+    private final Map<Location, Integer> activeHolograms;
+    private int nextToken;
     private static final Vector DEFAULT_OFFSET = new Vector(0.5, 1.1, 0.5);
+    /**
+     * Marks text displays made by this listener so stale ones can be recognised after a restart.
+     */
+    static final NamespacedKey HOLOGRAM_KEY = NamespacedKey.fromString("aoneblock:hologram");
 
     /**
      * @param addon - OneBlock
      */
     public HoloListener(@NonNull AOneBlock addon) {
         this.addon = addon;
-        this.activeHolograms = new HashSet<>();
+        this.activeHolograms = new HashMap<>();
     }
 
     /**
@@ -55,7 +68,7 @@ public class HoloListener implements Listener {
      * Called when disabling
      */
     public void onDisable() {
-        activeHolograms.forEach(this::cleanupHologram);
+        Map.copyOf(activeHolograms).keySet().forEach(this::cleanupHologram);
         activeHolograms.clear();
     }
 
@@ -90,7 +103,53 @@ public class HoloListener implements Listener {
     protected void process(@NonNull Island i, @NonNull OneBlockIslands is, @NonNull OneBlockPhase phase) {
         String holoText = phase.getHologramLine(is.getBlockNumber());
         is.setHologram(holoText == null ? "" : holoText);
-        updateHologram(i, is.getHologram());
+        if (is.getHologram().isBlank()) {
+            removeStaleHologram(i);
+        } else {
+            updateHologram(i, is.getHologram());
+        }
+    }
+
+    /**
+     * Removes a hologram that should have expired but is still there. The scheduled removal can
+     * fail: if the chunk was unloaded when it ran, its entities may not have been loaded yet, and
+     * if the server stopped before it ran, it never runs at all. As the hologram is persistent it
+     * would then stay forever. This is called whenever the magic block is broken, when the chunk
+     * and its entities are certainly loaded, so any leftover is cleared then.
+     *
+     * @param island the island
+     */
+    private void removeStaleHologram(@NonNull Island island) {
+        if (!addon.getSettings().isUseHolograms() || addon.getSettings().getHologramDuration() <= 0
+                || island.getWorld() == null) {
+            // With no duration, holograms are meant to stay until replaced
+            return;
+        }
+        Location pos = getHologramLocation(island);
+        if (!activeHolograms.containsKey(pos)) {
+            cleanupHologram(pos);
+        }
+    }
+
+    /**
+     * Removes holograms that were left behind when their chunk loads again, e.g. after a restart.
+     * Only holograms made by this addon are touched, and only if they are not meant to be showing.
+     *
+     * @param e the EntitiesLoadEvent
+     */
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void onEntitiesLoad(EntitiesLoadEvent e) {
+        if (!addon.getSettings().isUseHolograms() || addon.getSettings().getHologramDuration() <= 0
+                || !addon.inWorld(e.getWorld())) {
+            return;
+        }
+        e.getEntities().stream().filter(en -> en.getType() == EntityType.TEXT_DISPLAY)
+        .filter(en -> en.getPersistentDataContainer().has(HOLOGRAM_KEY, PersistentDataType.BYTE))
+        .filter(en -> addon.getIslands().getIslandAt(en.getLocation())
+                .map(this::getHologramLocation)
+                .filter(activeHolograms::containsKey)
+                .isEmpty())
+        .forEach(Entity::remove);
     }
 
     /**
@@ -106,13 +165,17 @@ public class HoloListener implements Listener {
         }
         removeHologramAt(island);
         Location pos = getHologramLocation(island);
-        createHologram(pos, text);
+        int token = createHologram(pos, text);
 
         // Set up auto delete if duration is set
         if (addon.getSettings().getHologramDuration() > 0) {
-            Bukkit.getScheduler().runTaskLater(addon.getPlugin(), 
-                () -> removeHologramAt(island), 
-                addon.getSettings().getHologramDuration() * 20L);
+            Bukkit.getScheduler().runTaskLater(addon.getPlugin(), () -> {
+                // Only remove the hologram this timer was set for, not a newer one
+                Integer current = activeHolograms.get(pos);
+                if (current != null && current == token) {
+                    cleanupHologram(pos);
+                }
+            }, addon.getSettings().getHologramDuration() * 20L);
         }
     }
 
@@ -137,14 +200,18 @@ public class HoloListener implements Listener {
      *
      * @param pos the location to create the hologram at
      * @param text the text to display
+     * @return token identifying this hologram
      */
-    private void createHologram(Location pos, String text) {
+    private int createHologram(Location pos, String text) {
         TextDisplay display = pos.getWorld().spawn(pos, TextDisplay.class);
         display.setAlignment(TextDisplay.TextAlignment.CENTER);
         display.setBillboard(Billboard.CENTER);
         display.setPersistent(true);
         display.text(Util.parseMiniMessageOrLegacy(text));
-        activeHolograms.add(pos);
+        display.getPersistentDataContainer().set(HOLOGRAM_KEY, PersistentDataType.BYTE, (byte) 1);
+        int token = nextToken++;
+        activeHolograms.put(pos, token);
+        return token;
     }
 
     /**
