@@ -1,102 +1,132 @@
 protection:
   flags:
     MAGIC_BLOCK:
-      name: Protection du Bloc Magique
+      name: Protection du bloc magique
       description: |-
         <aqua>Rang qui peut casser le bloc
-        magique s'il peut casser
-        des blocs.</aqua>
-      hint: "<red>Votre rang ne peut pas casser le bloc magique!</red>"
+        magique, s'il a le droit
+        de casser des blocs.</aqua>
+      hint: "<red>Ton rang ne peut pas casser le bloc magique !</red>"
     START_SAFETY:
-      name: Sécurité de Départ
+      name: Sécurité au départ
       description: |-
         <aqua>Empêche les nouveaux joueurs
         de bouger pendant 1 minute
         pour qu'ils ne tombent pas.</aqua>
-      hint: "<red>Mouvement bloqué par sécurité pendant [number] secondes supplémentaires!</red>"
-      free-to-move: "<green>Vous êtes libre de bouger. Faites attention!</green>"
+      hint: "<red>Mouvement bloqué par sécurité encore [number] secondes !</red>"
+      free-to-move: "<green>Tu peux bouger. Fais attention !</green>"
     ONEBLOCK_BOSSBAR:
-      name: Barre de Boss
+      name: Barre de boss
       description: |-
-        <aqua>Affiche une barre de statut
+        <aqua>Affiche une barre d'état
         pour chaque phase.</aqua>
     ONEBLOCK_ACTIONBAR:
-      name: Barre d'Action
+      name: Barre d'action
       description: |-
-        <aqua>Affiche un statut
-        pour chaque phase
-        dans la Barre d'Action.</aqua>
+        <aqua>Affiche l'état
+        de chaque phase
+        dans la barre d'action.</aqua>
 aoneblock:
   bossbar:
     title: Blocs restants
-    status: '<green>Blocs de phase </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total]</aqua>'
+    status: '<green>Blocs de la phase </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total]</aqua>'
     color: RED
     style: SEGMENTED_20
-    not-active: '<red>Boss Bar n''est pas actif pour cette île</red>'
+    not-active: "<red>La barre de boss n'est pas active pour cette île</red>"
   actionbar:
     status: "<green>Phase : </green><aqua>[phase-name] </aqua><light_purple>| </light_purple><green>Blocs : </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total] </aqua><light_purple>| </light_purple><green>Progression : </green><aqua>[percent-done]</aqua>"
     not-active: "<red>La barre d'action n'est pas active pour cette île</red>"
   commands:
     admin:
       setcount:
-        parameters: <nom> <nombre> [DuréeDeVie]
-        description: Définir le nombre de blocks du joueur
-        set: '<green>Le compte de [name] est défini sur [number].</green>'
-        set-lifetime: '<green>La durée de vie de [name] est de [number]</green>'
+        parameters: <name> <count> [lifetime]
+        description: définit le nombre de blocs d'un joueur
+        set: '<green>Compteur de [name] réglé sur [number]</green>'
+        set-lifetime: '<green>Compteur total de [name] réglé sur [number]</green>'
       setchest:
-        parameters: <phase> <rareté>
-        description: mettre le coffre regardé dans une phase avec la rareté spécifiée
-        chest-is-empty: '<red>Ce coffre est vide donc il ne peut pas être ajouté</red>'
-        unknown-phase: '<red>Phase inconnue. Utilisez tab-complete pour les voir</red>'
-        unknown-rarity: '<red>Rareté inconnue. Utilisez COMMON, UNCOMMON, RARE ou EPIC</red>'
-        look-at-chest: '<red>Regardez un coffre rempli pour le placer</red>'
+        parameters: <phase> <rarity>
+        description: ajoute le coffre que tu regardes à une phase, avec la rareté indiquée
+        chest-is-empty: "<red>Ce coffre est vide, impossible de l'ajouter</red>"
+        unknown-phase: '<red>Phase inconnue. Utilise la touche Tab pour les voir</red>'
+        unknown-rarity: '<red>Rareté inconnue. Utilise COMMON, UNCOMMON, RARE ou EPIC</red>'
+        look-at-chest: '<red>Regarde un coffre rempli pour le définir</red>'
         only-single-chest: '<red>Seuls les coffres simples peuvent être définis</red>'
-        success: '<green>Le coffre a été ajouté avec succès à la phase</green>'
-        failure: '<red>Le coffre n''a pas pu être ajouté à la phase! Voir la console pour les erreurs</red>'
+        success: '<green>Coffre ajouté à la phase</green>'
+        failure: "<red>Impossible d'ajouter le coffre à la phase ! Regarde la console pour voir les erreurs</red>"
       sanity:
         parameters: <phase>
-        description: >-
-          afficher un contrôle d'intégrité des probabilités de phase dans la
-          console
-        see-console: '<green>Voir la console pour le rapport</green>'
+        description: affiche dans la console une vérification des probabilités de la phase
+        see-console: '<green>Regarde la console pour voir le rapport</green>'
+      phases:
+        description: ouvre l'éditeur d'ordre des phases
+        no-index: "<red>Aucun index de phases n'est chargé : impossible de réorganiser les phases</red>"
+        saved: <green>Ordre des phases enregistré et appliqué</green>
+        save-failed: "<red>Impossible d'enregistrer l'ordre des phases ! Regarde la console pour voir les erreurs</red>"
+        gui:
+          title: <dark_green>Ordre des phases</dark_green>
+          info-title: <white>Mode d'emploi</white>
+          instructions: |-
+            <gray>Clique sur une phase pour la prendre,
+            puis clique là où elle doit aller.
+            Clic droit pour activer ou
+            désactiver une phase.</gray>
+          repeat: "<gray>Après la dernière phase, le compteur passe à </gray><aqua>[number]</aqua>"
+          phase-name: <green>[name]</green>
+          start: "<gray>Début : </gray><aqua>[number]</aqua>"
+          length: "<gray>Longueur : </gray><aqua>[number]</aqua>"
+          disabled: <red>Désactivée</red>
+          version-locked: "<red>Nécessite Minecraft [version]+</red>"
+          pick-up: <yellow>Clique pour déplacer</yellow>
+          toggle: <yellow>Clic droit pour activer/désactiver</yellow>
+          set-length: "<yellow>Maj + clic gauche pour définir la longueur</yellow>"
+          drop-here: <yellow>Clique pour déposer ici</yellow>
+          drop-at-end: <green>Déposer à la fin</green>
+          held: "<yellow>En déplacement : [name]</yellow>"
+          put-back: <yellow>Clique pour la reposer</yellow>
+          enter-length: "<yellow>Tape dans le chat une nouvelle longueur pour </yellow><green>[name] </green><yellow>- elle est de </yellow><aqua>[number] </aqua><yellow>blocs pour l'instant. Tape </yellow><red>annuler </red><yellow>pour la garder.</yellow>"
+          invalid-length: <red>La longueur doit être un nombre entier supérieur à 0</red>
+          length-cancelled: <red>Longueur inchangée</red>
+          cancel-word: annuler
     count:
-      description: afficher le nombre de blocs et la phase
-      info: '<green>Vous êtes sur le bloc </green><aqua>[number] dans la phase </aqua><green>[name]</green>'
+      description: affiche le nombre de blocs et la phase
+      info: '<green>Tu es au bloc </green><aqua>[number]</aqua><green> de la phase </green><aqua>[name]</aqua><green>.</green>'
     info:
-      count: '<green>L''île est sur le bloc </green><aqua>[number]</aqua><green> dans la phase </green><aqua>[name] </aqua><green>. Nombre de durée de vie </green><aqua>[lifetime] </aqua><green>.</green>'
+      count: "<green>L'île est au bloc </green><aqua>[number] </aqua><green>de la phase </green><aqua>[name]</aqua><green>. Total depuis le début : </green><aqua>[lifetime]</aqua><green>.</green>"
     phases:
-      description: afficher une liste de toutes les phases
+      description: affiche la liste de toutes les phases
       title: '<dark_green>Phases OneBlock</dark_green>'
       name-syntax: '<green>[name]</green>'
       description-syntax: '<aqua>[number] blocs</aqua>'
     island:
       bossbar:
-        description: bascule la barre de boss de phase
-        status_on: '<aqua>Bossbar a </aqua><green>activé</green>'
-        status_off: '<aqua>Bossbar </aqua><green>désactivé</green>'
+        description: active/désactive la barre de boss de la phase
+        status_on: '<aqua>Barre de boss </aqua><green>activée</green>'
+        status_off: '<aqua>Barre de boss </aqua><red>désactivée</red>'
       actionbar:
-        description: "active/désactive la barre d'action de phase"
+        description: "active/désactive la barre d'action de la phase"
         status_on: "<aqua>Barre d'action </aqua><green>activée</green>"
         status_off: "<aqua>Barre d'action </aqua><red>désactivée</red>"
       setcount:
-        parameters: <compte>
-        description: définir le nombre de blocs à la valeur précédemment terminée
-        set: '<green>Nombre défini sur [number].</green>'
-        too-high: "<red>Le maximum que vous pouvez définir est [number] !</red>"
+        parameters: <count>
+        description: remet le compteur de blocs à une valeur que tu as déjà atteinte
+        set: '<green>Compteur réglé sur [number].</green>'
+        too-high: "<red>Tu ne peux pas dépasser [number] !</red>"
     respawn-block:
-      description: réapparaît le bloc magique dans les situations où il disparaît
-      block-exist: >-
-        &un bloc existe, n'a pas nécessité de réapparition. Je l'ai noté pour
-        toi.
-      block-respawned: '&un bloc réapparu.'
+      description: fait réapparaître le bloc magique s'il a disparu
+      block-exist: "<green>Le bloc est bien là, pas besoin de le faire réapparaître. Je l'ai marqué pour toi.</green>"
+      block-respawned: '<green>Le bloc est réapparu.</green>'
   phase:
-    insufficient-level: Ton niveau d'île est trop bas ! Il doit être de [number] au minimum.
-    insufficient-funds: Tu n'as pas les fonds nécessaire ! Tu dois au moins avoir [number].
-    insufficient-bank-balance: >-
-      Ta banque d'île n'a pas les fonds nécessaire ! Vous devez au moins avoir
-      [number].
-    insufficient-permission: "<red>Vous ne pouvez pas continuer jusqu'à ce que vous obteniez l'autorisation de [name] !</red>"
-    cooldown: '<red>La prochaine étape sera disponible dans [number] secondes!</red>'
+    insufficient-level: "<red>Le niveau de ton île est trop bas pour continuer ! Il doit être de [number].</red>"
+    insufficient-funds: "<red>Tu n'as pas assez d'argent pour continuer ! Il te faut [number].</red>"
+    insufficient-bank-balance: "<red>Le solde de la banque de l'île est trop bas pour continuer ! Il doit être de [number].</red>"
+    insufficient-permission: "<red>Tu ne peux pas aller plus loin tant que tu n'as pas la permission [name] !</red>"
+    cooldown: '<red>La prochaine phase sera disponible dans [number] secondes !</red>'
+  finale:
+    start: "<dark_red><bold>[name]</bold></dark_red> <red>surgit du bloc magique ! Bats-le pour continuer.</red>"
+    defeat-boss: "<red>Le bloc magique est scellé tant que [name] n'est pas vaincu !</red>"
+    defeated: "<green><bold>[name]</bold></green> <green>a été vaincu ! Le bloc magique est de nouveau à toi.</green>"
+    pending: "<red>Boss de phase : <bold>[name]</bold> - frappe le bloc magique pour l'affronter</red>"
+    retreat: "<yellow>[name] a battu en retraite. Frappe le bloc magique quand tu es prêt à l'affronter de nouveau.</yellow>"
   placeholders:
     infinite: Infini
     my-island-phase-default: Inconnue
@@ -105,13 +135,13 @@ aoneblock:
       phases: '<black><bold>Phases OneBlock</bold></black>'
     buttons:
       previous:
-        name: '<white><bold>Page Précédente</bold></white>'
+        name: '<white><bold>Page précédente</bold></white>'
         description: '<gray>Aller à la page [number]</gray>'
       next:
-        name: '<white><bold>Page Suivante</bold></white>'
+        name: '<white><bold>Page suivante</bold></white>'
         description: '<gray>Aller à la page [number]</gray>'
       phase:
-        name: '& l [phase]'
+        name: '<white><bold>[phase]</bold></white>'
         description: |-
           [starting-block]
           [biome]
@@ -119,20 +149,21 @@ aoneblock:
           [economy]
           [level]
           [permission]
-        starting-block: '<gray>Commence après avoir détruit </gray><yellow>[number] blocs.</yellow>'
-        biome: "<gray>Biome : </gray><yellow>[biome]</yellow>"
-        bank: '<gray>Requiert </gray><yellow>$[number] </yellow><gray>dans ta banque.</gray>'
-        economy: '<gray>Requiert </gray><yellow>$[number] </yellow><gray>dans ton solde.</gray>'
-        level: '<gray>Requiert </gray><yellow>[number] </yellow><gray>niveaux d''île.</gray>'
-        permission: '<gray>Requiert la permission : `</gray><yellow>[permission]</yellow><gray>` .</gray>'
-        blocks-prefix: '<gray>Blocs en phase -</gray>'
-        blocks: '<yellow>[name],</yellow>'
+          [blocks]
+        starting-block: '<gray>Commence après avoir cassé </gray><yellow>[number] blocs.</yellow>'
+        biome: "<gray>Biome : </gray><yellow>[biome]</yellow>"
+        bank: "<gray>Nécessite </gray><yellow>$[number] </yellow><gray>dans la banque de l'île.</gray>"
+        economy: '<gray>Nécessite </gray><yellow>$[number] </yellow><gray>sur ton compte.</gray>'
+        level: "<gray>Nécessite un niveau d'île de </gray><yellow>[number]</yellow><gray>.</gray>"
+        permission: '<gray>Nécessite la permission `</gray><yellow>[permission]</yellow><gray>`.</gray>'
+        blocks-prefix: '<gray>Blocs de la phase - </gray>'
+        blocks: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
-      click-to-previous: '<yellow>Click </yellow><gray>pour voir la page précédente.</gray>'
-      click-to-next: '<yellow>Click </yellow><gray>pour voir la page suivante.</gray>'
-      click-to-change: '<yellow>Click </yellow><gray>pour changer.</gray>'
+      click-to-previous: '<yellow>Clique </yellow><gray>pour voir la page précédente.</gray>'
+      click-to-next: '<yellow>Clique </yellow><gray>pour voir la page suivante.</gray>'
+      click-to-change: '<yellow>Clique </yellow><gray>pour modifier.</gray>'
   island:
     starting-hologram: |-
       <green>Bienvenue sur AOneBlock
-      </green><yellow>Mine ce bloc pour commencer</yellow>
+      </green><yellow>Casse ce bloc pour commencer</yellow>
