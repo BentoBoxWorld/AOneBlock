@@ -4,8 +4,8 @@ protection:
       name: Ochrona Magicznego Bloku
       description: |-
         <aqua>Ranga, która może zniszczyć
-        magiczny blok, jeśli
-        może niszczyć bloki.</aqua>
+        magiczny blok, nawet jeśli nie
+        może niszczyć innych bloków.</aqua>
       hint: "<red>Twoja ranga nie może zniszczyć magicznego bloku!</red>"
     START_SAFETY:
       name: Bezpieczeństwo Początkowe

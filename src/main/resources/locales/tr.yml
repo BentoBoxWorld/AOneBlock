@@ -3,7 +3,7 @@ protection:
     MAGIC_BLOCK:
       name: Büyülü Blok Koruması
       description: |-
-        <aqua>Blokları kırabilirlerse
+        <aqua>Diğer blokları kıramasa bile
         büyülü bloğu kırabilecek
         rütbe.</aqua>
       hint: "<red>Rütbeniz büyülü bloğu kıramaz!</red>"

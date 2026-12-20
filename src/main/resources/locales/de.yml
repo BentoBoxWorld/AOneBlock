@@ -3,9 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: Schutz des Magischen Blocks
       description: |-
-        <aqua>Rang, der den magischen
-        Block zerstören kann, falls
-        Blöcke zerstört werden können.</aqua>
+        <aqua>Rang, der den magischen Block
+        zerstören kann, auch wenn er keine
+        anderen Blöcke zerstören kann.</aqua>
       hint: "<red>Dein Rang kann den magischen Block nicht zerstören!</red>"
     START_SAFETY:
       name: Start-Sicherheit

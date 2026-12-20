@@ -4,8 +4,8 @@ protection:
       name: Protection du bloc magique
       description: |-
         <aqua>Rang qui peut casser le bloc
-        magique, s'il a le droit
-        de casser des blocs.</aqua>
+        magique, même s'il n'a pas le
+        droit de casser d'autres blocs.</aqua>
       hint: "<red>Ton rang ne peut pas casser le bloc magique !</red>"
     START_SAFETY:
       name: Sécurité au départ

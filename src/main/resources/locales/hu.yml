@@ -3,10 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: Mágikus Blokk Védelem
       description: |-
-        <aqua>Rang, amely képes
-        szétrombolni a mágikus
-        blokkot, ha tud blokkokat
-        rombolni.</aqua>
+        <aqua>Rang, amely széttörheti a
+        mágikus blokkot, akkor is, ha
+        más blokkokat nem törhet.</aqua>
       hint: "<red>A rangod nem törheti szét a mágikus blokkot!</red>"
     START_SAFETY:
       name: Kezdő Biztonság

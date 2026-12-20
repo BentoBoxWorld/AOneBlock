@@ -4,8 +4,8 @@ protection:
       name: Bảo Vệ Khối Ma Thuật
       description: |-
         <aqua>Xếp hạng có thể phá
-        khối ma thuật nếu họ
-        có thể phá khối.</aqua>
+        khối ma thuật, ngay cả khi
+        không thể phá các khối khác.</aqua>
       hint: "<red>Xếp hạng của bạn không thể phá khối ma thuật!</red>"
     START_SAFETY:
       name: An Toàn Khởi Đầu

@@ -3,7 +3,7 @@ protection:
     MAGIC_BLOCK:
       name: 魔法ブロック保護
       description: |-
-        <aqua>ブロックを破壊できる場合、
+        <aqua>他のブロックを破壊できなくても、
         魔法ブロックを破壊できる
         ランク。</aqua>
       hint: "<red>あなたのランクでは魔法ブロックを破壊できません！</red>"

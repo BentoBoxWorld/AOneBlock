@@ -4,8 +4,8 @@ protection:
       name: Zaštita Magičnog Bloka
       description: |-
         <aqua>Rang koji može razbiti
-        magični blok, ako
-        može razbiti blokove.</aqua>
+        magični blok, čak i ako ne
+        može razbiti druge blokove.</aqua>
       hint: "<red>Vaš rang ne može razbiti magični blok!</red>"
     START_SAFETY:
       name: Početna Sigurnost

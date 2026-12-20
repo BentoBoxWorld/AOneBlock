@@ -4,8 +4,8 @@ protection:
       name: Protección de Bloque Mágico
       description: |-
         <aqua>Rango que puede romper el
-        bloque mágico si puede
-        romper bloques.</aqua>
+        bloque mágico, aunque no
+        pueda romper otros bloques.</aqua>
       hint: "<red>¡Tu rango no puede romper el bloque mágico!</red>"
     START_SAFETY:
       name: Seguridad Inicial

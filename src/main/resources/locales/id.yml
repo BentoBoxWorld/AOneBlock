@@ -3,9 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: Perlindungan Blok Ajaib
       description: |-
-        <aqua>Pangkat yang dapat
-        menghancurkan blok ajaib
-        jika mereka dapat menghancurkan blok.</aqua>
+        <aqua>Pangkat yang dapat menghancurkan
+        blok ajaib, meskipun tidak dapat
+        menghancurkan blok lain.</aqua>
       hint: "<red>Pangkatmu tidak dapat menghancurkan blok ajaib!</red>"
     START_SAFETY:
       name: Keamanan Awal
