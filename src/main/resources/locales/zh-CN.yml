@@ -3,9 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: 魔法方块保护
       description: |-
-        <aqua>如果玩家可以破坏方块，
-        则该等级可以破坏
-        魔法方块。</aqua>
+        <aqua>可以破坏魔法方块的等级，
+        即使该等级不能破坏
+        其他方块。</aqua>
       hint: "<red>您的等级无法破坏魔法方块！</red>"
     START_SAFETY:
       name: 初始安全保护

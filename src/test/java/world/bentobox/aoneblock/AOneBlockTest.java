@@ -295,4 +295,24 @@ public class AOneBlockTest extends CommonTestSetup {
     void testGetHoloListener() {
         assertNull(addon.getHoloListener());
     }
+
+    /**
+     * The magic block has a flag of its own; no other block does.
+     */
+    @Test
+    void testGetBreakFlag() {
+        AOneBlock spy = Mockito.spy(addon);
+        Mockito.doReturn(true).when(spy).inWorld(any(org.bukkit.Location.class));
+        Mockito.doReturn(im).when(spy).getIslands();
+        org.bukkit.Location magicBlock = mock(org.bukkit.Location.class);
+        org.bukkit.Location other = mock(org.bukkit.Location.class);
+        when(im.getIslandAt(any())).thenReturn(java.util.Optional.of(island));
+        when(island.getCenter()).thenReturn(magicBlock);
+
+        assertEquals(java.util.Optional.of(spy.MAGIC_BLOCK), spy.getBreakFlag(magicBlock));
+        assertTrue(spy.getBreakFlag(other).isEmpty());
+
+        Mockito.doReturn(false).when(spy).inWorld(any(org.bukkit.Location.class));
+        assertTrue(spy.getBreakFlag(magicBlock).isEmpty());
+    }
 }

@@ -4,8 +4,8 @@ protection:
       name: Proteção de Bloco Mágico
       description: |-
         <aqua>Rank que pode quebrar o
-        bloco mágico se puder
-        quebrar blocos.</aqua>
+        bloco mágico, mesmo que não
+        possa quebrar outros blocos.</aqua>
       hint: "<red>Seu rank não pode quebrar o bloco mágico!</red>"
     START_SAFETY:
       name: Segurança Inicial

@@ -9,7 +9,8 @@ protection:
       name: Magic Block Protection
       description: |-
         <aqua>Rank that can break the magic
-        block if they can break blocks.</aqua>
+        block, even if they cannot
+        break other blocks.</aqua>
       hint: "<red>Your rank cannot break the magic block!</red>"
     START_SAFETY:
       name: Starting Safety

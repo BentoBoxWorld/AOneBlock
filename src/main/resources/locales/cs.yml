@@ -4,8 +4,8 @@ protection:
       name: Ochrana Kouzelného Bloku
       description: |-
         <aqua>Hodnost, která může rozbít
-        kouzelný blok, pokud
-        dokáže rozbíjet bloky.</aqua>
+        kouzelný blok, i když nemůže
+        rozbíjet jiné bloky.</aqua>
       hint: "<red>Vaše hodnost nemůže rozbít kouzelný blok!</red>"
     START_SAFETY:
       name: Počáteční Bezpečnost

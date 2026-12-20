@@ -1,9 +1,11 @@
 package world.bentobox.aoneblock;
 
 import java.io.IOException;
+import java.util.Optional;
 import java.util.Objects;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.World.Environment;
@@ -111,7 +113,8 @@ public class AOneBlock extends GameModeAddon {
             .setGameMode(this)
             .build();
     /**
-     * Flag to set who can break the magic block.
+     * Flag to set who can break the magic block. It applies instead of BREAK_BLOCKS, see
+     * {@link #getBreakFlag(Location)}.
      */
     public final Flag MAGIC_BLOCK = new Flag.Builder("MAGIC_BLOCK", Material.GRASS_BLOCK)
             .mode(Mode.BASIC)
@@ -119,6 +122,24 @@ public class AOneBlock extends GameModeAddon {
             .defaultRank(RanksManager.COOP_RANK)
             .setGameMode(this)
             .build();
+
+    /**
+     * Tells BentoBox that the magic block has a flag of its own, so that ranks that cannot
+     * break other blocks can still be allowed to break it.
+     * <p>
+     * This overrides a method of GameModeAddon that BentoBox has from 3.26.1. There is no
+     * Override annotation so that the addon still builds and runs with earlier versions,
+     * where players need BREAK_BLOCKS as well.
+     *
+     * @param location location of the block
+     * @return MAGIC_BLOCK for a magic block, otherwise empty
+     */
+    public Optional<Flag> getBreakFlag(@NonNull Location location) {
+        if (!inWorld(location)) {
+            return Optional.empty();
+        }
+        return getIslands().getIslandAt(location).filter(i -> location.equals(i.getCenter())).map(i -> MAGIC_BLOCK);
+    }
 
     @Override
     public void onLoad() {
