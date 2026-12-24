@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Дивіться консоль для звіту</green>'
     count:
       description: показати кількість блоків і фазу
-      info: '<green>Ви знаходитесь у блоці </green><aqua>[number] у фазі </aqua><green>[name].</green>'
+      info: '<green>Ви знаходитесь у блоці </green><aqua>[number]</aqua><green> у фазі </green><aqua>[name]</aqua><green>.</green>'
     info:
       count: '<green>Острів знаходиться на блоці </green><aqua>[number]</aqua><green> у фазі </green><aqua>[name] </aqua><green>. Підрахунок тривалості життя </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:

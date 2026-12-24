@@ -99,7 +99,7 @@ aoneblock:
           cancel-word: "cancel"
     count:
       description: show the block count and phase
-      info: "<green>You are on block </green><aqua>[number] in the </aqua><green>[name] phase</green>"
+      info: "<green>You are on block </green><aqua>[number]</aqua><green> in the </green><aqua>[name]</aqua><green> phase</green>"
     info:
       count: "<green>Island is on block </green><aqua>[number] </aqua><green>in the </green><aqua>[name] </aqua><green>phase. Lifetime count </green><aqua>[lifetime] </aqua><green>.</green>"
     phases:

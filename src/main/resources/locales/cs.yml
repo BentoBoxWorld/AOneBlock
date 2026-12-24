@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Podívejte se do konzoly pro zprávu</green>'
     count:
       description: zobrazit počet bloků a fázi
-      info: '<green>Jste na bloku </green><aqua>[number] ve fázi </aqua><green>[name]</green>'
+      info: '<green>Jste na bloku </green><aqua>[number]</aqua><green> ve fázi </green><aqua>[name]</aqua>'
     info:
       count: 'Ostrov <green>je na bloku </green><aqua>[number]</aqua><green> ve fázi </green><aqua>[name] </aqua><green>. Počet doživotí </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:

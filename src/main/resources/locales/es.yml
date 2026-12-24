@@ -63,7 +63,7 @@ aoneblock:
         see-console: '<green>Revisa la consola para ver el informe</green>'
     count:
       description: Muestra el número de bloques minados y la fase correspondiente
-      info: '<green>Tienes </green><aqua>[number] bloques minados en la fase </aqua><green>[name]</green>'
+      info: '<green>Tienes </green><aqua>[number]</aqua><green> bloques minados en la fase </green><aqua>[name]</aqua>'
     info:
       count: '<green>Island está en el bloque </green><aqua>[number]</aqua><green> en la fase </green><aqua>[name] </aqua><green>. Recuento de vida </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:

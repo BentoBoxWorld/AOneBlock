@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Lihat konsol untuk laporannya</green>'
     count:
       description: perlihatkan jumlah blok dan fase
-      info: '<green>Anda berada di blok </green><aqua>[number] dalam fase </aqua><green>[name]</green>'
+      info: '<green>Anda berada di blok </green><aqua>[number]</aqua><green> dalam fase </green><aqua>[name]</aqua>'
     info:
       count: '<green>Pulau ada di blok </green><aqua>[number] </aqua><green>dalam fase </green><aqua>[name]. </aqua>'
     phases:

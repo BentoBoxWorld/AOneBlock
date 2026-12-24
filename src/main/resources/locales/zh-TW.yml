@@ -88,7 +88,7 @@ aoneblock:
           version-locked: '<red>需要 Minecraft [version]+</red>'
     count:
       description: 顯示方塊數量與所在階段
-      info: '<green>你目前在 [name] </green>階段，已破壞 <aqua>[number] </aqua>個方塊'
+      info: '<green>你目前在 </green><aqua>[name]</aqua><green> 階段，已破壞 </green><aqua>[number]</aqua><green> 個方塊</green>'
     info:
       count: '<green>島位於 </green><aqua>[names] </aqua><green>階段的 </green><aqua>[number]</aqua><green> 區塊。生命週期計數 </green><aqua>[lifetime] </aqua><green>。</green>'
     phases:

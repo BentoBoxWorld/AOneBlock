@@ -61,7 +61,7 @@ aoneblock:
         see-console: '<green>Lásd a jelentés konzolt</green>'
     count:
       description: mutassa meg a blokkok számát és a fázist
-      info: '<green>Ön a </green><aqua>[number] blokkban van a </aqua><green>[name] fázisban</green>'
+      info: '<green>Ön a </green><aqua>[number]</aqua><green> blokkban van a </green><aqua>[name]</aqua><green> fázisban</green>'
     info:
       count: 'Az <green>sziget a </green><aqua>[number]</aqua><green> blokkon található, a </green><aqua>[name] </aqua><green>fázisban. Élettartam száma </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:

@@ -61,7 +61,7 @@ aoneblock:
         see-console: '<green>Xem bảng điều khiển cho báo cáo</green>'
     count:
       description: hiển thị số khối và giai đoạn
-      info: '<green>Bạn đang ở trên khối </green><aqua>[number] trong giai đoạn </aqua><green>[name]</green>'
+      info: '<green>Bạn đang ở trên khối </green><aqua>[number]</aqua><green> trong giai đoạn </green><aqua>[name]</aqua>'
     info:
       count: '<green>Đảo nằm trên khối </green><aqua>[number] </aqua><green>trong giai đoạn </green><aqua>[name]. </aqua>'
     phases:

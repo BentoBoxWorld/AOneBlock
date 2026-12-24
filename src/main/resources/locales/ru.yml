@@ -61,7 +61,7 @@ aoneblock:
         see-console: <green>Смотрите отчёт в консоли.</green>
     count:
       description: показать количество вскопано блоков и фазу
-      info: <green>Вскопано <aqua>[number]</aqua> блоков на фазе [name]</green>
+      info: '<green>Вскопано </green><aqua>[number]</aqua><green> блоков на фазе </green><aqua>[name]</aqua>'
     info:
       count: <green>Вскопано <aqua>[number]</aqua> блоков на фазе <aqua>[name]</aqua>. Всего сломано <aqua>[lifetime]</aqua>.</green>
     phases:
