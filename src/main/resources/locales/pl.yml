@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Zobacz raport w konsoli</green>'
     count:
       description: pokaż liczbę bloków i fazę
-      info: '<green>Jesteś na bloku </green><aqua>[number] w fazie </aqua><green>[name]</green>'
+      info: '<green>Jesteś na bloku </green><aqua>[number]</aqua><green> w fazie </green><aqua>[name]</aqua>'
     info:
       count: '<green>Wyspa jest na bloku </green><aqua>[number] w fazie [name]. Lifetime count [lifetime] </aqua><green>.</green>'
     phases:

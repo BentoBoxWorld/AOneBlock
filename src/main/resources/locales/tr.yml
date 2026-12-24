@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Rapor için konsola bakın</green>'
     count:
       description: blok sayısını ve aşamayı göster
-      info: '<green>[name] aşamasında blok </green><aqua>[number] üzerindesiniz</aqua>'
+      info: '<aqua>[name]</aqua><green> aşamasında blok </green><aqua>[number]</aqua><green> üzerindesiniz</green>'
     info:
       count: '<green>Ada blok sayısı </green><aqua>[number]  [name] </aqua><green>aşamasında. Toplam kırılan blok </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:

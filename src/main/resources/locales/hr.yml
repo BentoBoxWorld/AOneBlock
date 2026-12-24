@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Pogledajte konzolu za izvješće</green>'
     count:
       description: prikazuju broj i fazu bloka
-      info: '<green>Nalazite se na bloku </green><aqua>[number] u fazi </aqua><green>[name]</green>'
+      info: '<green>Nalazite se na bloku </green><aqua>[number]</aqua><green> u fazi </green><aqua>[name]</aqua>'
     info:
       count: '<green>Otok je u bloku </green><aqua>[number]</aqua><green> u </green><aqua>[name] </aqua><green>fazi. Životni vijek </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:

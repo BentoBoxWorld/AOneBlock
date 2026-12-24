@@ -61,7 +61,7 @@ aoneblock:
         see-console: '<green>Veja o console para o relatório</green>'
     count:
       description: mostra a contagem de blocos e a fase
-      info: '<green>Você está no bloco </green><aqua>[number] no </aqua><green>[name] fase</green>'
+      info: '<green>Você está no bloco </green><aqua>[number]</aqua><green> no </green><aqua>[name]</aqua><green> fase</green>'
     info:
       count: '<green>A ilha está em bloco </green><aqua>[number] </aqua><green>na fase </green><aqua>[name]. Lifetime count [lifetime] </aqua><green>.</green>'
     phases:

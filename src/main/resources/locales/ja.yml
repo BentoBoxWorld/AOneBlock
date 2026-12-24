@@ -59,7 +59,7 @@ aoneblock:
         see-console: ＆aコンソールでレポートを表示
     count:
       description: ブロック数とフェーズを表示する
-      info: '[name]フェーズのブロック[number]にいます'
+      info: '<aqua>[name]</aqua><green>フェーズのブロック</green><aqua>[number]</aqua><green>にいます</green>'
     info:
       count: '<green>島は </green><aqua>[name] </aqua><green>フェーズのブロック </green><aqua>[number]</aqua><green> 上にあります。生涯カウント </green><aqua>[lifetime] </aqua><green>。</green>'
     phases:

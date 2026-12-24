@@ -58,7 +58,7 @@ aoneblock:
         see-console: '<green>报告已在后台生成</green>'
     count:
       description: 显示方块数量和阶段
-      info: '<green>您当前挖掘的方块数量是 </green><aqua>[number], 为 </aqua><green>[name] 阶段</green>'
+      info: '<green>您当前挖掘的方块数量是 </green><aqua>[number]</aqua><green>, 为 </green><aqua>[name]</aqua><green> 阶段</green>'
     info:
       count: '<green>岛位于 </green><aqua>[name] </aqua><green>阶段的 </green><aqua>[number]</aqua><green> 区块。生命周期计数 </green><aqua>[lifetime] </aqua><green>。</green>'
     phases:
