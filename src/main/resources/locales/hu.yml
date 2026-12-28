@@ -123,6 +123,8 @@ aoneblock:
         permission: '<gray>`</gray><yellow>[permission]</yellow><gray>` engedély szükséges.</gray>'
         blocks-prefix: '<gray>Blokkok fázisban -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobok fázisban - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Kattintson a </yellow><gray>gombra az előző oldal megtekintéséhez.</gray>'

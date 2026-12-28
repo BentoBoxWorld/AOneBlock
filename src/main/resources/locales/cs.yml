@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>Vyžaduje oprávnění `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Bloků ve fázi -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobové ve fázi - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Klepnutím na </yellow><gray>zobrazíte předchozí stránku.</gray>'

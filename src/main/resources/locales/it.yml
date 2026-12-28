@@ -116,6 +116,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Inizia dopo aver rotto i blocchi </gray><yellow>[number].</yellow>'
         biome: '<gray>Biome: </gray><yellow>[biome]</yellow>'
         bank: '<gray>Richiede </gray><yellow>$ [number] </yellow><gray>nel conto bancario.</gray>'
@@ -124,6 +125,8 @@ aoneblock:
         permission: '<gray>Richiede il permesso </gray><yellow>`[permission]`.</yellow>'
         blocks-prefix: '<gray>Blocchi in fase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mob in fase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Fare clic </yellow><gray>per visualizzare la pagina precedente.</gray>'

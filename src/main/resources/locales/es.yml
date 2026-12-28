@@ -125,6 +125,8 @@ aoneblock:
         permission: '<gray>Requiere permiso `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Bloques en fase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobs en fase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Click </yellow><gray>para ver pagina anterior.</gray>'

@@ -116,6 +116,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Bắt đầu sau khi phá vỡ </gray><yellow>[number] khối.</yellow>'
         biome: '<gray>Biome: </gray><yellow>[biome]</yellow>'
         bank: '<gray>Yêu cầu 7e $[number] trong tài khoản ngân hàng.</gray>'
@@ -124,6 +125,8 @@ aoneblock:
         permission: '<gray>Yêu cầu `</gray><yellow>[permission]</yellow><gray>` quyền.</gray>'
         blocks-prefix: '<gray>Khối trong giai đoạn -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mob trong giai đoạn - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Bấm </yellow><gray>để xem trang trước.</gray>'

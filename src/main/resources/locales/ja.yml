@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>`</gray><yellow>[permission]</yellow><gray>` 権限が必要です。</gray>'
         blocks-prefix: '<gray>フェーズのブロック - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>フェーズのモブ - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow></yellow><gray>をクリックして前のページを表示します。</gray>'
