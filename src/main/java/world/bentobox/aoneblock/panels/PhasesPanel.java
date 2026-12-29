@@ -454,7 +454,7 @@ public class PhasesPanel
      */
     private String buildBlocksText(OneBlockPhase phase)
     {
-        return buildNamesText("blocks", phase.getBlocks().keySet().stream().map(m -> getMaterialName(user, m)));
+        return buildNamesText("blocks", phase.getBlocks().keySet().stream().map(m -> getMaterialName(user, m)).sorted());
     }
 
     /**

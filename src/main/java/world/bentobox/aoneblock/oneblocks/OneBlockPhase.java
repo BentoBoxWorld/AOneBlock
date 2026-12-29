@@ -316,7 +316,7 @@ public class OneBlockPhase {
      */
     public Map<EntityType, Integer> getMobs() {
         return probMap.values().stream().filter(OneBlockObject::isEntity)
-                .collect(Collectors.toMap(OneBlockObject::getEntityType, OneBlockObject::getProb));
+                .collect(Collectors.toMap(OneBlockObject::getEntityType, OneBlockObject::getProb, Integer::sum));
     }
 
     /**
@@ -326,7 +326,7 @@ public class OneBlockPhase {
      */
     public Map<Material, Integer> getBlocks() {
         return probMap.values().stream().filter(OneBlockObject::isMaterial)
-                .collect(Collectors.toMap(OneBlockObject::getMaterial, OneBlockObject::getProb));
+                .collect(Collectors.toMap(OneBlockObject::getMaterial, OneBlockObject::getProb, Integer::sum));
     }
 
     /**

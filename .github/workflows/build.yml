@@ -24,6 +24,7 @@ jobs:
           distribution: 'temurin'
           java-version: 25
       - name: Cache SonarCloud packages
+        if: github.event_name != 'pull_request'
         uses: actions/cache@v3
         with:
           path: ~/.sonar/cache
@@ -35,8 +36,14 @@ jobs:
           path: ~/.m2
           key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2
+      # Pull requests are built and tested only. SonarCloud runs after the merge,
+      # on the push to develop or master.
+      - name: Build and test
+        if: github.event_name == 'pull_request'
+        run: mvn -B verify
       - name: Build and analyze
+        if: github.event_name != 'pull_request'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar

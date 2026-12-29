@@ -363,6 +363,39 @@ class PhasesPanelTest extends CommonTestSetup {
         assertTrue(result.contains("Block"));
     }
 
+    /**
+     * Test buildBlocksText lists the blocks in alphabetical order, each one once.
+     */
+    @Test
+    void testBuildBlocksTextSortedWithoutDuplicates() throws Exception {
+        setUpAddonMocks();
+        User user = User.getInstance(mockPlayer);
+        when(im.getIsland(world, user)).thenReturn(null);
+        when(oneBlockManager.getBlockProbs()).thenReturn(createBlockProbs());
+
+        Constructor<PhasesPanel> constructor = PhasesPanel.class.getDeclaredConstructor(AOneBlock.class, World.class, User.class);
+        constructor.setAccessible(true);
+        panel = constructor.newInstance(addon, world, user);
+
+        stubTranslation("aoneblock.gui.buttons.phase.blocks-prefix", "Blocks: ");
+        stubTranslation("aoneblock.gui.buttons.phase.blocks", "[name], ");
+        stubTranslation("aoneblock.gui.buttons.phase.wrap-at", "50");
+        when(hooksManager.getHook("LangUtils")).thenReturn(Optional.empty());
+        mockedUtil.when(() -> Util.prettifyText(anyString())).thenAnswer(i -> i.getArgument(0));
+
+        OneBlockPhase phase = new OneBlockPhase("0");
+        phase.addBlock(Material.STONE, 10);
+        phase.addBlock(Material.DIRT, 10);
+        phase.addBlock(Material.CLAY, 10);
+        phase.addBlock(Material.STONE, 5);
+
+        Method method = PhasesPanel.class.getDeclaredMethod("buildBlocksText", OneBlockPhase.class);
+        method.setAccessible(true);
+
+        assertEquals("Blocks: CLAY, DIRT, STONE", method.invoke(panel, phase));
+        assertEquals(15, phase.getBlocks().get(Material.STONE));
+    }
+
     // =========================================================================
     // Test buildMobsText
     // =========================================================================
@@ -398,6 +431,20 @@ class PhasesPanelTest extends CommonTestSetup {
         phase.addMob(EntityType.COW, 20);
 
         assertEquals("Mobs: COW, ZOMBIE", buildMobsText(phase));
+    }
+
+    /**
+     * Test buildMobsText lists a mob once if the phase file has it under two spellings.
+     */
+    @Test
+    void testBuildMobsTextDuplicateMob() throws Exception {
+        when(hooksManager.getHook("LangUtils")).thenReturn(Optional.empty());
+        OneBlockPhase phase = createTestPhase("Plains");
+        phase.addMob(EntityType.COW, 20);
+        phase.addMob(EntityType.COW, 10);
+
+        assertEquals("Mobs: COW", buildMobsText(phase));
+        assertEquals(30, phase.getMobs().get(EntityType.COW));
     }
 
     /**
