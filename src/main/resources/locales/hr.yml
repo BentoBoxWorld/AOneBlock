@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>Zahtijeva dozvolu `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Blokovi u fazi -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobovi u fazi - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Kliknite </yellow><gray>za pregled prethodne stranice.</gray>'

@@ -150,6 +150,8 @@ aoneblock:
         permission: '<gray>需要 `</gray><yellow>[permission]</yellow><gray>` 權限。</gray>'
         blocks-prefix: '<gray>階段塊 - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>階段生物 - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>點選</yellow><gray> 查看上一頁。</gray>'

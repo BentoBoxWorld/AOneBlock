@@ -25,6 +25,7 @@ import java.util.TreeMap;
 
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.entity.EntityType;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
@@ -360,6 +361,66 @@ class PhasesPanelTest extends CommonTestSetup {
 
         assertNotNull(result);
         assertTrue(result.contains("Block"));
+    }
+
+    // =========================================================================
+    // Test buildMobsText
+    // =========================================================================
+
+    private String buildMobsText(OneBlockPhase phase) throws Exception {
+        setUpAddonMocks();
+        User user = User.getInstance(mockPlayer);
+        when(im.getIsland(world, user)).thenReturn(null);
+        when(oneBlockManager.getBlockProbs()).thenReturn(createBlockProbs());
+
+        Constructor<PhasesPanel> constructor = PhasesPanel.class.getDeclaredConstructor(AOneBlock.class, World.class, User.class);
+        constructor.setAccessible(true);
+        panel = constructor.newInstance(addon, world, user);
+
+        stubTranslation("aoneblock.gui.buttons.phase.mobs-prefix", "Mobs: ");
+        stubTranslation("aoneblock.gui.buttons.phase.mobs", "[name], ");
+        stubTranslation("aoneblock.gui.buttons.phase.wrap-at", "50");
+        mockedUtil.when(() -> Util.prettifyText(anyString())).thenAnswer(i -> i.getArgument(0));
+
+        Method method = PhasesPanel.class.getDeclaredMethod("buildMobsText", OneBlockPhase.class);
+        method.setAccessible(true);
+        return (String) method.invoke(panel, phase);
+    }
+
+    /**
+     * Test buildMobsText lists only the mobs of the phase, in alphabetical order.
+     */
+    @Test
+    void testBuildMobsText() throws Exception {
+        when(hooksManager.getHook("LangUtils")).thenReturn(Optional.empty());
+        OneBlockPhase phase = createTestPhase("Plains");
+        phase.addMob(EntityType.ZOMBIE, 10);
+        phase.addMob(EntityType.COW, 20);
+
+        assertEquals("Mobs: COW, ZOMBIE", buildMobsText(phase));
+    }
+
+    /**
+     * Test buildMobsText is empty, without the prefix, if the phase has no mobs.
+     */
+    @Test
+    void testBuildMobsTextNoMobs() throws Exception {
+        assertEquals("", buildMobsText(createTestPhase("Plains")));
+    }
+
+    /**
+     * Test buildMobsText uses the names from LangUtils if it is installed.
+     */
+    @Test
+    void testBuildMobsTextWithLangUtils() throws Exception {
+        when(hooksManager.getHook("LangUtils")).thenReturn(Optional.of(mock(LangUtilsHook.class)));
+        OneBlockPhase phase = createTestPhase("Plains");
+        phase.addMob(EntityType.COW, 20);
+
+        try (MockedStatic<LangUtilsHook> langUtils = mockStatic(LangUtilsHook.class)) {
+            langUtils.when(() -> LangUtilsHook.getEntityName(eq(EntityType.COW), any())).thenReturn("Vache");
+            assertEquals("Mobs: Vache", buildMobsText(phase));
+        }
     }
 
     // =========================================================================

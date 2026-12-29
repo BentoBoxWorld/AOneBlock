@@ -120,6 +120,8 @@ aoneblock:
         permission: '<gray>需要 `</gray><yellow>[permission]</yellow><gray>` 权限。</gray>'
         blocks-prefix: '<gray>阶段块 - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>阶段生物 - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>单击</yellow><gray> 查看上一页。</gray>'

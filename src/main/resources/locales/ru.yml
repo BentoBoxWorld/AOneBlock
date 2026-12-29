@@ -116,6 +116,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: <gray>Начинается после разрушения <yellow>[number] </yellow>блоков.</gray>
         biome: '<gray>Биом: <yellow>[biome]</yellow></gray>'
         bank: <gray>Требуется <yellow>$[number] </yellow>на счету банка.</gray>
@@ -124,6 +125,8 @@ aoneblock:
         permission: <gray>Требуется разрешение <yellow>[permission]</yellow>.</gray>
         blocks-prefix: <gray>Блоки - </gray>
         blocks: '<yellow>[name], '
+        mobs-prefix: '<gray>Мобы - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: <gray><yellow>Нажмите </yellow>для перехода на предыдущую страницу.</gray>

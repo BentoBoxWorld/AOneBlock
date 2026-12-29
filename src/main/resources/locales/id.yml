@@ -114,6 +114,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Dimulai setelah melanggar </gray><yellow>blok [number].</yellow>'
         biome: '<gray>Biome: </gray><yellow>[biome]</yellow>'
         bank: '<gray>Membutuhkan </gray><yellow>$[number] </yellow><gray>di rekening bank.</gray>'
@@ -122,6 +123,8 @@ aoneblock:
         permission: '<gray>Membutuhkan izin </gray><yellow>`[permission]`.</yellow>'
         blocks-prefix: '<gray>Blok dalam fase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mob dalam fase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Klik </yellow><gray>untuk melihat halaman sebelumnya.</gray>'

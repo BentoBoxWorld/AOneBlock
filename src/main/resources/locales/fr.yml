@@ -150,6 +150,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Commence après avoir cassé </gray><yellow>[number] blocs.</yellow>'
         biome: "<gray>Biome : </gray><yellow>[biome]</yellow>"
         bank: "<gray>Nécessite </gray><yellow>$[number] </yellow><gray>dans la banque de l'île.</gray>"
@@ -158,6 +159,8 @@ aoneblock:
         permission: '<gray>Nécessite la permission `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Blocs de la phase - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobs de la phase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Clique </yellow><gray>pour voir la page précédente.</gray>'

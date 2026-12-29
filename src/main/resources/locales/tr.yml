@@ -114,6 +114,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray></gray><yellow>[sayı] kadar blok kırdıktan sonra başlar.</yellow>'
         biome: '<gray>Biome: </gray><yellow>[biome]</yellow>'
         bank: '<gray>Banka hesabında </gray><yellow>$[number] </yellow><gray>olması gerekli.</gray>'
@@ -122,6 +123,8 @@ aoneblock:
         permission: '<gray>`</gray><yellow>[izin]</yellow><gray>` izni gerektirir.</gray>'
         blocks-prefix: '<gray>Aşamadaki bloklar - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Aşamadaki moblar - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Önceki sayfayı görüntülemek için </yellow><gray>tıklayın.</gray>'
