@@ -1264,7 +1264,9 @@ public class OneBlocksManager {
         if (phaseConfig.contains(NAME, true)) {
             checkNotDuplicate(obPhase.getPhaseName() != null, blockNumber, "Phase name",
                     phaseConfig.getString(NAME), obPhase.getPhaseName(), ". Duplicate phase file?");
-            obPhase.setPhaseName(phaseConfig.getString(NAME, blockNumber));
+            String name = phaseConfig.getString(NAME, blockNumber);
+            obPhase.setDisplayName(name);
+            obPhase.setPhaseName(OneBlockPhase.stripFormatting(name));
         }
 
         // Set biome
@@ -1734,6 +1736,17 @@ public class OneBlocksManager {
     }
 
     /**
+     * Get the name of the island's current phase with its color and format codes
+     *
+     * @param obi - one block island
+     * @return phase name to show to players
+     */
+    @NonNull
+    public String getPhaseDisplayName(@NonNull OneBlockIslands obi) {
+        return getPhase(obi.getPhaseName()).map(OneBlockPhase::getDisplayName).orElse(obi.getPhaseName());
+    }
+
+    /**
      * Get phase by name. Name should have any spaces converted to underscores. Case-
      * insensitive.
      *
@@ -1798,7 +1811,7 @@ public class OneBlocksManager {
         if (p.isGotoPhase()) {
             phSec.set(GOTO_BLOCK, p.getGotoBlock());
         } else {
-            phSec.set(NAME, p.getPhaseName());
+            phSec.set(NAME, p.getDisplayName());
             if (p.getIconBlock() != null) {
                 phSec.set(ICON, p.getIconBlock().getType().name());
             }

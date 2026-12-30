@@ -1087,6 +1087,7 @@ public class BlockListener extends FlagListener implements Listener {
         if (handler.objectExists(uniqueId)) {
             OneBlockIslands island = handler.loadObject(uniqueId);
             if (island != null) {
+                island.stripPhaseNameFormatting();
                 // Add to cache
                 cache.put(island.getUniqueId(), island);
                 return island;

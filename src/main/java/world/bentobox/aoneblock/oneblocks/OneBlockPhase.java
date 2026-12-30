@@ -20,6 +20,7 @@ import org.eclipse.jdt.annotation.Nullable;
 
 import world.bentobox.aoneblock.AOneBlock;
 import world.bentobox.aoneblock.oneblocks.OneBlockObject.Rarity;
+import world.bentobox.bentobox.util.Util;
 
 public class OneBlockPhase {
     protected static final SortedMap<Double, Rarity> CHEST_CHANCES = new TreeMap<>();
@@ -41,6 +42,7 @@ public class OneBlockPhase {
      */
     private int total = 0;
     private String phaseName;
+    private String displayName;
     private Biome phaseBiome;
     private Environment environment;
     private OneBlockObject firstBlock;
@@ -115,6 +117,8 @@ public class OneBlockPhase {
     }
 
     /**
+     * Get the name without any color or format codes. This is what identifies the phase.
+     *
      * @return the phaseName or null if it is not set yet
      */
     @Nullable
@@ -127,6 +131,37 @@ public class OneBlockPhase {
      */
     public void setPhaseName(String phaseName) {
         this.phaseName = phaseName;
+    }
+
+    /**
+     * @return the name to show to players, which can have MiniMessage tags or legacy color codes, or
+     *         null if it is not set yet
+     */
+    @Nullable
+    public String getDisplayName() {
+        return displayName == null ? phaseName : displayName;
+    }
+
+    /**
+     * @param displayName the name to show to players
+     */
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    /**
+     * Remove MiniMessage tags and legacy color codes from a phase name
+     *
+     * @param name phase name
+     * @return plain name, or the name unchanged if there would be nothing left
+     */
+    @Nullable
+    public static String stripFormatting(@Nullable String name) {
+        if (name == null || name.isEmpty()) {
+            return name;
+        }
+        String plain = Util.componentToPlainText(Util.parseMiniMessageOrLegacy(name)).trim();
+        return plain.isEmpty() ? name : plain;
     }
 
     /**

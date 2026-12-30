@@ -121,7 +121,7 @@ Each phase also has a name, an icon, a biome and the following sections:
 In the chests file, it just has the phase number and a chests section.
 
 ### name
-Name of the phase
+Name of the phase. It can have colors, using MiniMessage tags (`<green><bold>Plains`) or color codes (`&a&lPlains`). Logs, commands and placeholders use the name without colors.
 
 ### icon
 The material for an icon to show

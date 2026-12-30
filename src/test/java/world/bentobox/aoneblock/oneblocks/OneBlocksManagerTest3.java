@@ -247,6 +247,56 @@ public class OneBlocksManagerTest3 extends CommonTestSetup {
 	}
 
 	/**
+	 * A phase with a colored name is still found by its plain name, and keeps its colors when saved
+	 */
+	@Test
+	void testColoredPhaseName() throws IOException, InvalidConfigurationException {
+		YamlConfiguration cfg = new YamlConfiguration();
+		cfg.set("name", "<green><bold>Lush Caves</bold></green>");
+		obm.initBlock("0", obPhase, cfg);
+		obm.getBlockProbs().put(0, obPhase);
+
+		assertEquals("Lush Caves", obPhase.getPhaseName());
+		assertEquals(List.of("Lush_Caves"), obm.getPhaseList());
+		assertEquals(obPhase, obm.getPhase("LUSH_CAVES").orElseThrow());
+		when(obi.getPhaseName()).thenReturn("Lush Caves");
+		assertEquals("<green><bold>Lush Caves</bold></green>", obm.getPhaseDisplayName(obi));
+
+		File phases = new File(addon.getDataFolder(), "phases");
+		phases.mkdirs();
+		assertTrue(obm.savePhase(obPhase));
+		YamlConfiguration saved = new YamlConfiguration();
+		saved.load(new File(phases, "0_lush_caves.yml"));
+		assertEquals("<green><bold>Lush Caves</bold></green>", saved.getString("0.name"));
+	}
+
+	/**
+	 * Test method for
+	 * {@link world.bentobox.aoneblock.oneblocks.OneBlocksManager#getPhaseDisplayName(world.bentobox.aoneblock.dataobjects.OneBlockIslands)}.
+	 */
+	@Test
+	void testGetPhaseDisplayNameUnknownPhase() {
+		when(obi.getPhaseName()).thenReturn("Removed");
+		assertEquals("Removed", obm.getPhaseDisplayName(obi));
+	}
+
+	/**
+	 * Test method for
+	 * {@link world.bentobox.aoneblock.oneblocks.OneBlockPhase#stripFormatting(java.lang.String)}.
+	 */
+	@Test
+	void testStripFormatting() {
+		assertNull(OneBlockPhase.stripFormatting(null));
+		assertEquals("", OneBlockPhase.stripFormatting(""));
+		assertEquals("Plains", OneBlockPhase.stripFormatting("Plains"));
+		assertEquals("Plains", OneBlockPhase.stripFormatting("&a&lPlains"));
+		assertEquals("Plains", OneBlockPhase.stripFormatting("&#55FF55Plains"));
+		assertEquals("The End", OneBlockPhase.stripFormatting("<gradient:#55FF55:#00AA00>The End</gradient>"));
+		assertEquals("Rock & Roll <3", OneBlockPhase.stripFormatting("Rock & Roll <3"));
+		assertEquals("<green>", OneBlockPhase.stripFormatting("<green>"));
+	}
+
+	/**
 	 * Test method for
 	 * {@link world.bentobox.aoneblock.oneblocks.OneBlocksManager#saveOneBlockConfig()}.
 	 *
