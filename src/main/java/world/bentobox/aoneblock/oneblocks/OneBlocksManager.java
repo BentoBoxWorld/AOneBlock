@@ -161,6 +161,7 @@ public class OneBlocksManager {
             setUpNewFolder(check);
         }
         if (loadUsingIndex(check)) {
+            warnSameNames();
             return;
         }
         // Fallback - load every phase file directly as before the index existed
@@ -171,6 +172,24 @@ public class OneBlocksManager {
         }
         for (File phaseFile : phaseFiles) {
             loadPhase(phaseFile);
+        }
+        warnSameNames();
+    }
+
+    /**
+     * Warns about phases whose names differ only by color, because they count as the same phase
+     */
+    private void warnSameNames() {
+        Map<String, String> names = new HashMap<>();
+        for (OneBlockPhase phase : blockProbs.values()) {
+            if (phase.getPhaseName() == null) {
+                continue;
+            }
+            String other = names.putIfAbsent(phase.getPhaseName().toLowerCase(Locale.ENGLISH), phase.getDisplayName());
+            if (other != null && !other.equalsIgnoreCase(phase.getDisplayName())) {
+                addon.logWarning("Phase names '" + other + "' and '" + phase.getDisplayName()
+                        + "' differ only by color, so they count as the same phase. Rename one of them.");
+            }
         }
     }
 
@@ -1743,7 +1762,7 @@ public class OneBlocksManager {
      */
     @NonNull
     public String getPhaseDisplayName(@NonNull OneBlockIslands obi) {
-        return getPhase(obi.getPhaseName()).map(OneBlockPhase::getDisplayName).orElse(obi.getPhaseName());
+        return getPhase(obi.getPhaseName()).map(OneBlockPhase::getTranslationName).orElse(obi.getPhaseName());
     }
 
     /**

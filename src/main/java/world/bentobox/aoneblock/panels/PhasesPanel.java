@@ -406,11 +406,11 @@ public class PhasesPanel
     {
         if (template.title() != null)
         {
-            builder.name(this.user.getTranslation(this.world, template.title(), PHASE2, phase.getDisplayName()));
+            builder.name(this.user.getTranslation(this.world, template.title(), PHASE2, phase.getTranslationName()));
         }
         else
         {
-            builder.name(this.user.getTranslation(REFERENCE + "name", PHASE2, phase.getDisplayName()));
+            builder.name(this.user.getTranslation(REFERENCE + "name", PHASE2, phase.getTranslationName()));
         }
     }
 

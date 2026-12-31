@@ -18,6 +18,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.eclipse.jdt.annotation.Nullable;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import world.bentobox.aoneblock.AOneBlock;
 import world.bentobox.aoneblock.oneblocks.OneBlockObject.Rarity;
 import world.bentobox.bentobox.util.Util;
@@ -33,6 +34,11 @@ public class OneBlockPhase {
     }
 
     /**
+     * Strict, because otherwise the last tags are not closed
+     */
+    private static final MiniMessage CLOSED_TAGS = MiniMessage.builder().strict(true).build();
+
+    /**
      * Tree map of all materials and their probabilities as a ratio to the sum of
      * all probabilities
      */
@@ -43,6 +49,7 @@ public class OneBlockPhase {
     private int total = 0;
     private String phaseName;
     private String displayName;
+    private String translationName;
     private Biome phaseBiome;
     private Environment environment;
     private OneBlockObject firstBlock;
@@ -134,8 +141,8 @@ public class OneBlockPhase {
     }
 
     /**
-     * @return the name to show to players, which can have MiniMessage tags or legacy color codes, or
-     *         null if it is not set yet
+     * @return the name as written in the phase file, which can have MiniMessage tags or legacy color
+     *         codes, or null if it is not set yet
      */
     @Nullable
     public String getDisplayName() {
@@ -147,6 +154,17 @@ public class OneBlockPhase {
      */
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
+        this.translationName = displayName == null ? null
+                : CLOSED_TAGS.serialize(Util.parseMiniMessageOrLegacy(displayName));
+    }
+
+    /**
+     * @return the display name with only MiniMessage tags that are all closed, so that it does not
+     *         affect the tags around it in a translation, or null if the name is not set yet
+     */
+    @Nullable
+    public String getTranslationName() {
+        return translationName == null ? phaseName : translationName;
     }
 
     /**

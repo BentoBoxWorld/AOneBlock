@@ -260,7 +260,7 @@ public class OneBlocksManagerTest3 extends CommonTestSetup {
 		assertEquals(List.of("Lush_Caves"), obm.getPhaseList());
 		assertEquals(obPhase, obm.getPhase("LUSH_CAVES").orElseThrow());
 		when(obi.getPhaseName()).thenReturn("Lush Caves");
-		assertEquals("<green><bold>Lush Caves</bold></green>", obm.getPhaseDisplayName(obi));
+		assertEquals("<bold><green>Lush Caves</green></bold>", obm.getPhaseDisplayName(obi));
 
 		File phases = new File(addon.getDataFolder(), "phases");
 		phases.mkdirs();
@@ -278,6 +278,44 @@ public class OneBlocksManagerTest3 extends CommonTestSetup {
 	void testGetPhaseDisplayNameUnknownPhase() {
 		when(obi.getPhaseName()).thenReturn("Removed");
 		assertEquals("Removed", obm.getPhaseDisplayName(obi));
+	}
+
+	/**
+	 * Test method for {@link world.bentobox.aoneblock.oneblocks.OneBlockPhase#getTranslationName()}.
+	 */
+	@Test
+	void testGetTranslationName() {
+		OneBlockPhase phase = new OneBlockPhase("0");
+		assertNull(phase.getTranslationName());
+		phase.setPhaseName("Plains");
+		assertEquals("Plains", phase.getTranslationName());
+		phase.setDisplayName("&a&lPlains&r");
+		assertEquals("<bold><green>Plains</green></bold>", phase.getTranslationName());
+		assertEquals("&a&lPlains&r", phase.getDisplayName());
+		phase.setDisplayName("<reset>Plains");
+		assertEquals("Plains", phase.getTranslationName());
+	}
+
+	/**
+	 * Phases whose names differ only by color are the same phase, so the admin is warned
+	 */
+	@Test
+	void testLoadPhasesWarnsSameNames() throws IOException {
+		PHASES_DIR.mkdirs();
+		String yaml = """
+				'%s':
+				  name: '%s'
+				  firstBlock: STONE
+				  biome: PLAINS
+				  blocks:
+				    STONE: 100
+				""";
+		java.nio.file.Files.writeString(new File(PHASES_DIR, "0_a.yml").toPath(), yaml.formatted("0", "&aPlains"));
+		java.nio.file.Files.writeString(new File(PHASES_DIR, "500_b.yml").toPath(), yaml.formatted("500", "&cPlains"));
+		java.nio.file.Files.writeString(new File(PHASES_DIR, "900_c.yml").toPath(), yaml.formatted("900", "&cDesert"));
+		obm.loadPhases();
+		verify(plugin).logWarning("[AOneBlock] Phase names '&aPlains' and '&cPlains' differ only by color, "
+				+ "so they count as the same phase. Rename one of them.");
 	}
 
 	/**
