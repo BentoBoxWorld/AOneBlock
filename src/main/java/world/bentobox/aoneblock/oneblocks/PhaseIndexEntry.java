@@ -46,7 +46,7 @@ public class PhaseIndexEntry {
         PhaseIndexEntry entry = new PhaseIndexEntry();
         entry.file = file;
         entry.section = Objects.toString(map.get(SECTION), null);
-        entry.name = Objects.toString(map.get(NAME), file);
+        entry.setName(Objects.toString(map.get(NAME), file));
         entry.length = map.get(LENGTH) instanceof Number number ? number.intValue() : 0;
         entry.enabled = !Boolean.FALSE.equals(map.get(ENABLED));
         String version = Objects.toString(map.get(REQUIRED_MC_VERSION), "");
@@ -116,7 +116,7 @@ public class PhaseIndexEntry {
      * @param name display name
      */
     public void setName(String name) {
-        this.name = name;
+        this.name = OneBlockPhase.stripFormatting(name);
     }
 
     /**

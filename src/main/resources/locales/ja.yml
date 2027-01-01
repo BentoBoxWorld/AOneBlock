@@ -3,7 +3,7 @@ protection:
     MAGIC_BLOCK:
       name: 魔法ブロック保護
       description: |-
-        <aqua>ブロックを破壊できる場合、
+        <aqua>他のブロックを破壊できなくても、
         魔法ブロックを破壊できる
         ランク。</aqua>
       hint: "<red>あなたのランクでは魔法ブロックを破壊できません！</red>"
@@ -59,7 +59,7 @@ aoneblock:
         see-console: ＆aコンソールでレポートを表示
     count:
       description: ブロック数とフェーズを表示する
-      info: '[name]フェーズのブロック[number]にいます'
+      info: '<aqua>[name]</aqua><green>フェーズのブロック</green><aqua>[number]</aqua><green>にいます</green>'
     info:
       count: '<green>島は </green><aqua>[name] </aqua><green>フェーズのブロック </green><aqua>[number]</aqua><green> 上にあります。生涯カウント </green><aqua>[lifetime] </aqua><green>。</green>'
     phases:
@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>`</gray><yellow>[permission]</yellow><gray>` 権限が必要です。</gray>'
         blocks-prefix: '<gray>フェーズのブロック - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>フェーズのモブ - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow></yellow><gray>をクリックして前のページを表示します。</gray>'

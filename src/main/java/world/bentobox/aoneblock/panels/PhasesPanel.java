@@ -13,9 +13,11 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.entity.EntityType;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.eclipse.jdt.annotation.NonNull;
@@ -57,6 +59,7 @@ public class PhasesPanel
     private static final String PHASE2 = "[phase]";
     private static final String INDEXING = "indexing";
     private static final String BLOCKS = "[blocks]";
+    private static final String MOBS = "[mobs]";
     public static final String REFERENCE = "aoneblock.gui.buttons.phase.";
 
     // ---------------------------------------------------------------------
@@ -403,11 +406,11 @@ public class PhasesPanel
     {
         if (template.title() != null)
         {
-            builder.name(this.user.getTranslation(this.world, template.title(), PHASE2, phase.getPhaseName()));
+            builder.name(this.user.getTranslation(this.world, template.title(), PHASE2, phase.getTranslationName()));
         }
         else
         {
-            builder.name(this.user.getTranslation(REFERENCE + "name", PHASE2, phase.getPhaseName()));
+            builder.name(this.user.getTranslation(REFERENCE + "name", PHASE2, phase.getTranslationName()));
         }
     }
 
@@ -451,16 +454,36 @@ public class PhasesPanel
      */
     private String buildBlocksText(OneBlockPhase phase)
     {
-        String blocksText = user.getTranslation(REFERENCE + "blocks-prefix") + phase.getBlocks().keySet().stream()
-                .map(m -> getMaterialName(user, m))
-                .map(string -> user.getTranslation(REFERENCE + "blocks", TextVariables.NAME, string))
-                .collect(Collectors.joining());
-        blocksText = blocksText.trim();
-        if (blocksText.endsWith("\n") || blocksText.endsWith(","))
+        return buildNamesText("blocks", phase.getBlocks().keySet().stream().map(m -> getMaterialName(user, m)).sorted());
+    }
+
+    /**
+     * Builds the mobs text with word-wrapped newlines inserted. Empty if the phase has no mobs.
+     */
+    private String buildMobsText(OneBlockPhase phase)
+    {
+        Map<EntityType, Integer> mobs = phase.getMobs();
+        return mobs.isEmpty() ? ""
+                : buildNamesText("mobs", mobs.keySet().stream().map(m -> getEntityName(user, m)).sorted());
+    }
+
+    /**
+     * Builds a comma separated list of names after its prefix, with word-wrapped newlines inserted.
+     *
+     * @param key locale key of a single name, the prefix is the same key followed by -prefix
+     * @param names names to list
+     */
+    private String buildNamesText(String key, Stream<String> names)
+    {
+        String text = user.getTranslation(REFERENCE + key + "-prefix")
+                + names.map(name -> user.getTranslation(REFERENCE + key, TextVariables.NAME, name))
+                        .collect(Collectors.joining());
+        text = text.trim();
+        if (text.endsWith("\n") || text.endsWith(","))
         {
-            blocksText = blocksText.substring(0, blocksText.length() - 1);
+            text = text.substring(0, text.length() - 1);
         }
-        return insertNewlines(blocksText, parseWrapAt());
+        return insertNewlines(text, parseWrapAt());
     }
 
     /**
@@ -507,7 +530,8 @@ public class PhasesPanel
                 ECONOMY, reqs.economy(),
                 LEVEL, reqs.level(),
                 PERMISSION, reqs.permission(),
-                BLOCKS, blocksText);
+                BLOCKS, blocksText,
+                MOBS, buildMobsText(phase));
     }
 
     /**
@@ -527,7 +551,8 @@ public class PhasesPanel
                 ECONOMY, reqs.economy(),
                 LEVEL, reqs.level(),
                 PERMISSION, reqs.permission(),
-                BLOCKS, blocksText);
+                BLOCKS, blocksText,
+                MOBS, buildMobsText(phase));
     }
 
     /**
@@ -598,6 +623,11 @@ public class PhasesPanel
     private String getMaterialName(User user, Material m) {
         return addon.getPlugin().getHooks().getHook("LangUtils").map(hook -> LangUtilsHook.getMaterialName(m, user))
                 .orElse(Util.prettifyText(m.name()));
+    }
+
+    private String getEntityName(User user, EntityType type) {
+        return addon.getPlugin().getHooks().getHook("LangUtils").map(hook -> LangUtilsHook.getEntityName(type, user))
+                .orElse(Util.prettifyText(type.name()));
     }
 
     private static String insertNewlines(String input, int interval) {

@@ -18,8 +18,10 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.eclipse.jdt.annotation.Nullable;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import world.bentobox.aoneblock.AOneBlock;
 import world.bentobox.aoneblock.oneblocks.OneBlockObject.Rarity;
+import world.bentobox.bentobox.util.Util;
 
 public class OneBlockPhase {
     protected static final SortedMap<Double, Rarity> CHEST_CHANCES = new TreeMap<>();
@@ -32,6 +34,11 @@ public class OneBlockPhase {
     }
 
     /**
+     * Strict, because otherwise the last tags are not closed
+     */
+    private static final MiniMessage CLOSED_TAGS = MiniMessage.builder().strict(true).build();
+
+    /**
      * Tree map of all materials and their probabilities as a ratio to the sum of
      * all probabilities
      */
@@ -41,6 +48,8 @@ public class OneBlockPhase {
      */
     private int total = 0;
     private String phaseName;
+    private String displayName;
+    private String translationName;
     private Biome phaseBiome;
     private Environment environment;
     private OneBlockObject firstBlock;
@@ -115,6 +124,8 @@ public class OneBlockPhase {
     }
 
     /**
+     * Get the name without any color or format codes. This is what identifies the phase.
+     *
      * @return the phaseName or null if it is not set yet
      */
     @Nullable
@@ -127,6 +138,48 @@ public class OneBlockPhase {
      */
     public void setPhaseName(String phaseName) {
         this.phaseName = phaseName;
+    }
+
+    /**
+     * @return the name as written in the phase file, which can have MiniMessage tags or legacy color
+     *         codes, or null if it is not set yet
+     */
+    @Nullable
+    public String getDisplayName() {
+        return displayName == null ? phaseName : displayName;
+    }
+
+    /**
+     * @param displayName the name to show to players
+     */
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+        this.translationName = displayName == null ? null
+                : CLOSED_TAGS.serialize(Util.parseMiniMessageOrLegacy(displayName));
+    }
+
+    /**
+     * @return the display name with only MiniMessage tags that are all closed, so that it does not
+     *         affect the tags around it in a translation, or null if the name is not set yet
+     */
+    @Nullable
+    public String getTranslationName() {
+        return translationName == null ? phaseName : translationName;
+    }
+
+    /**
+     * Remove MiniMessage tags and legacy color codes from a phase name
+     *
+     * @param name phase name
+     * @return plain name, or the name unchanged if there would be nothing left
+     */
+    @Nullable
+    public static String stripFormatting(@Nullable String name) {
+        if (name == null || name.isEmpty()) {
+            return name;
+        }
+        String plain = Util.componentToPlainText(Util.parseMiniMessageOrLegacy(name)).trim();
+        return plain.isEmpty() ? name : plain;
     }
 
     /**
@@ -316,7 +369,7 @@ public class OneBlockPhase {
      */
     public Map<EntityType, Integer> getMobs() {
         return probMap.values().stream().filter(OneBlockObject::isEntity)
-                .collect(Collectors.toMap(OneBlockObject::getEntityType, OneBlockObject::getProb));
+                .collect(Collectors.toMap(OneBlockObject::getEntityType, OneBlockObject::getProb, Integer::sum));
     }
 
     /**
@@ -326,7 +379,7 @@ public class OneBlockPhase {
      */
     public Map<Material, Integer> getBlocks() {
         return probMap.values().stream().filter(OneBlockObject::isMaterial)
-                .collect(Collectors.toMap(OneBlockObject::getMaterial, OneBlockObject::getProb));
+                .collect(Collectors.toMap(OneBlockObject::getMaterial, OneBlockObject::getProb, Integer::sum));
     }
 
     /**

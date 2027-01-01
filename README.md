@@ -1,8 +1,12 @@
 # AOneBlock
+
+<!-- BentoBox stats badges: https://download.bentobox.world/admin (Badges tab) -->
+[![Servers](https://download.bentobox.world/badge/AOneBlock/servers.svg)](https://download.bentobox.world/) [![Popularity](https://download.bentobox.world/badge/AOneBlock/rank.svg)](https://download.bentobox.world/) [![Downloads](https://download.bentobox.world/badge/AOneBlock/downloads.svg)](https://download.bentobox.world/) [![Minecraft](https://download.bentobox.world/badge/AOneBlock/mc.svg)](https://download.bentobox.world/)
+
 A OneBlock Minecraft plugin, written by tastybento. 
 Credit for the original idea: IJAminecraft.
 
-[![Build Status](https://ci.codemc.org/buildStatus/icon?job=BentoBoxWorld/AOneBlock)](https://ci.codemc.org/job/BentoBoxWorld/job/AOneBlock/)[
+[![Build Status](https://ci.codemc.io/buildStatus/icon?job=BentoBoxWorld/AOneBlock)](https://ci.codemc.io/job/BentoBoxWorld/job/AOneBlock/)[
 ![Bugs](https://sonarcloud.io/api/project_badges/measure?project=BentoBoxWorld_AOneBlock&metric=bugs)](https://sonarcloud.io/dashboard?id=BentoBoxWorld_AOneBlock)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=BentoBoxWorld_AOneBlock&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=BentoBoxWorld_AOneBlock)
 [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=BentoBoxWorld_AOneBlock&metric=ncloc)](https://sonarcloud.io/dashboard?id=BentoBoxWorld_AOneBlock)
@@ -117,7 +121,7 @@ Each phase also has a name, an icon, a biome and the following sections:
 In the chests file, it just has the phase number and a chests section.
 
 ### name
-Name of the phase
+Name of the phase. It can have colors, using MiniMessage tags (`<green><bold>Plains`) or color codes (`&a&lPlains`). Logs, commands and placeholders use the name without colors.
 
 ### icon
 The material for an icon to show

@@ -4,8 +4,8 @@ protection:
       name: Bảo Vệ Khối Ma Thuật
       description: |-
         <aqua>Xếp hạng có thể phá
-        khối ma thuật nếu họ
-        có thể phá khối.</aqua>
+        khối ma thuật, ngay cả khi
+        không thể phá các khối khác.</aqua>
       hint: "<red>Xếp hạng của bạn không thể phá khối ma thuật!</red>"
     START_SAFETY:
       name: An Toàn Khởi Đầu
@@ -61,7 +61,7 @@ aoneblock:
         see-console: '<green>Xem bảng điều khiển cho báo cáo</green>'
     count:
       description: hiển thị số khối và giai đoạn
-      info: '<green>Bạn đang ở trên khối </green><aqua>[number] trong giai đoạn </aqua><green>[name]</green>'
+      info: '<green>Bạn đang ở trên khối </green><aqua>[number]</aqua><green> trong giai đoạn </green><aqua>[name]</aqua>'
     info:
       count: '<green>Đảo nằm trên khối </green><aqua>[number] </aqua><green>trong giai đoạn </green><aqua>[name]. </aqua>'
     phases:
@@ -116,6 +116,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Bắt đầu sau khi phá vỡ </gray><yellow>[number] khối.</yellow>'
         biome: '<gray>Biome: </gray><yellow>[biome]</yellow>'
         bank: '<gray>Yêu cầu 7e $[number] trong tài khoản ngân hàng.</gray>'
@@ -124,6 +125,8 @@ aoneblock:
         permission: '<gray>Yêu cầu `</gray><yellow>[permission]</yellow><gray>` quyền.</gray>'
         blocks-prefix: '<gray>Khối trong giai đoạn -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mob trong giai đoạn - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Bấm </yellow><gray>để xem trang trước.</gray>'

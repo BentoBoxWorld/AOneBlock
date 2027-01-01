@@ -4,8 +4,8 @@ protection:
       name: Proteção de Bloco Mágico
       description: |-
         <aqua>Rank que pode quebrar o
-        bloco mágico se puder
-        quebrar blocos.</aqua>
+        bloco mágico, mesmo que não
+        possa quebrar outros blocos.</aqua>
       hint: "<red>Seu rank não pode quebrar o bloco mágico!</red>"
     START_SAFETY:
       name: Segurança Inicial
@@ -61,7 +61,7 @@ aoneblock:
         see-console: '<green>Veja o console para o relatório</green>'
     count:
       description: mostra a contagem de blocos e a fase
-      info: '<green>Você está no bloco </green><aqua>[number] no </aqua><green>[name] fase</green>'
+      info: '<green>Você está no bloco </green><aqua>[number]</aqua><green> no </green><aqua>[name]</aqua><green> fase</green>'
     info:
       count: '<green>A ilha está em bloco </green><aqua>[number] </aqua><green>na fase </green><aqua>[name]. Lifetime count [lifetime] </aqua><green>.</green>'
     phases:
@@ -116,6 +116,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Começa após quebrar </gray><yellow>blocos [number].</yellow>'
         biome: '<gray>Bioma: [biome]</gray>'
         bank: '<gray>Requer </gray><yellow>$ [number] </yellow><gray>na conta bancária.</gray>'
@@ -124,6 +125,8 @@ aoneblock:
         permission: '<gray>Requer `</gray><yellow>[permission]</yellow><gray>` permissão.</gray>'
         blocks-prefix: '<gray>Blocos em fase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobs em fase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Clique </yellow><gray>para visualizar a página anterior.</gray>'

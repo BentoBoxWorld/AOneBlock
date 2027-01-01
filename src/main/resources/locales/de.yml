@@ -3,9 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: Schutz des Magischen Blocks
       description: |-
-        <aqua>Rang, der den magischen
-        Block zerstören kann, falls
-        Blöcke zerstört werden können.</aqua>
+        <aqua>Rang, der den magischen Block
+        zerstören kann, auch wenn er keine
+        anderen Blöcke zerstören kann.</aqua>
       hint: "<red>Dein Rang kann den magischen Block nicht zerstören!</red>"
     START_SAFETY:
       name: Start-Sicherheit
@@ -63,7 +63,7 @@ aoneblock:
         see-console: '<green>Den Bericht finden Sie in der Konsole</green>'
     count:
       description: Zeige die Blockanzahl und Phase
-      info: '<green>Sie befinden sich in der Phase [name] in Block </green><aqua>[number]</aqua>'
+      info: '<green>Sie befinden sich in der Phase </green><aqua>[name]</aqua><green> in Block </green><aqua>[number]</aqua>'
     info:
       count: '<green>Island befindet sich in Block </green><aqua>[number]</aqua><green> in der Phase </green><aqua>[Name] </aqua><green>. Lebenszeitanzahl </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:
@@ -127,6 +127,8 @@ aoneblock:
         permission: '<gray>Erfordert die Berechtigung „</gray><yellow>[permission]</yellow><gray>“.</gray>'
         blocks-prefix: '<gray>Blöcke in Phase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobs in Phase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Klicken Sie auf </yellow><gray>, um die vorherige Seite anzuzeigen.</gray>'

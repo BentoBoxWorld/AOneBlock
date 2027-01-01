@@ -4,8 +4,8 @@ protection:
       name: Ochrona Magicznego Bloku
       description: |-
         <aqua>Ranga, która może zniszczyć
-        magiczny blok, jeśli
-        może niszczyć bloki.</aqua>
+        magiczny blok, nawet jeśli nie
+        może niszczyć innych bloków.</aqua>
       hint: "<red>Twoja ranga nie może zniszczyć magicznego bloku!</red>"
     START_SAFETY:
       name: Bezpieczeństwo Początkowe
@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Zobacz raport w konsoli</green>'
     count:
       description: pokaż liczbę bloków i fazę
-      info: '<green>Jesteś na bloku </green><aqua>[number] w fazie </aqua><green>[name]</green>'
+      info: '<green>Jesteś na bloku </green><aqua>[number]</aqua><green> w fazie </green><aqua>[name]</aqua>'
     info:
       count: '<green>Wyspa jest na bloku </green><aqua>[number] w fazie [name]. Lifetime count [lifetime] </aqua><green>.</green>'
     phases:
@@ -123,6 +123,8 @@ aoneblock:
         permission: '<gray>Wymaga uprawnienia `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Bloki w fazie -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Moby w fazie - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Kliknij </yellow><gray>, aby wyświetlić poprzednią stronę.</gray>'

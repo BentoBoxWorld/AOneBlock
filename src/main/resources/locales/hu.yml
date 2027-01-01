@@ -3,10 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: Mágikus Blokk Védelem
       description: |-
-        <aqua>Rang, amely képes
-        szétrombolni a mágikus
-        blokkot, ha tud blokkokat
-        rombolni.</aqua>
+        <aqua>Rang, amely széttörheti a
+        mágikus blokkot, akkor is, ha
+        más blokkokat nem törhet.</aqua>
       hint: "<red>A rangod nem törheti szét a mágikus blokkot!</red>"
     START_SAFETY:
       name: Kezdő Biztonság
@@ -62,7 +61,7 @@ aoneblock:
         see-console: '<green>Lásd a jelentés konzolt</green>'
     count:
       description: mutassa meg a blokkok számát és a fázist
-      info: '<green>Ön a </green><aqua>[number] blokkban van a </aqua><green>[name] fázisban</green>'
+      info: '<green>Ön a </green><aqua>[number]</aqua><green> blokkban van a </green><aqua>[name]</aqua><green> fázisban</green>'
     info:
       count: 'Az <green>sziget a </green><aqua>[number]</aqua><green> blokkon található, a </green><aqua>[name] </aqua><green>fázisban. Élettartam száma </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:
@@ -124,6 +123,8 @@ aoneblock:
         permission: '<gray>`</gray><yellow>[permission]</yellow><gray>` engedély szükséges.</gray>'
         blocks-prefix: '<gray>Blokkok fázisban -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobok fázisban - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Kattintson a </yellow><gray>gombra az előző oldal megtekintéséhez.</gray>'

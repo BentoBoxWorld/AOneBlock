@@ -84,7 +84,9 @@ public class CheckPhase {
 	// user.getPlayer() is @NonNull and throws for non-players, so it must be
 	// called only after isPlayer() has short-circuited.
 	if (user.isPlayer() && user.isOnline() && addon.inWorld(user.getWorld())) {
-	    user.getPlayer().showTitle(Title.title(Component.text(newPhaseName), Component.empty()));
+	    String displayName = phase.getDisplayName();
+	    Component title = displayName == null ? Component.empty() : Util.parseMiniMessageOrLegacy(displayName);
+	    user.getPlayer().showTitle(Title.title(title, Component.empty()));
 	}
 	// Run phase start commands
 	Util.runCommands(user,

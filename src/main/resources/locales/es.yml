@@ -4,8 +4,8 @@ protection:
       name: Protección de Bloque Mágico
       description: |-
         <aqua>Rango que puede romper el
-        bloque mágico si puede
-        romper bloques.</aqua>
+        bloque mágico, aunque no
+        pueda romper otros bloques.</aqua>
       hint: "<red>¡Tu rango no puede romper el bloque mágico!</red>"
     START_SAFETY:
       name: Seguridad Inicial
@@ -63,7 +63,7 @@ aoneblock:
         see-console: '<green>Revisa la consola para ver el informe</green>'
     count:
       description: Muestra el número de bloques minados y la fase correspondiente
-      info: '<green>Tienes </green><aqua>[number] bloques minados en la fase </aqua><green>[name]</green>'
+      info: '<green>Tienes </green><aqua>[number]</aqua><green> bloques minados en la fase </green><aqua>[name]</aqua>'
     info:
       count: '<green>Island está en el bloque </green><aqua>[number]</aqua><green> en la fase </green><aqua>[name] </aqua><green>. Recuento de vida </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:
@@ -125,6 +125,8 @@ aoneblock:
         permission: '<gray>Requiere permiso `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Bloques en fase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobs en fase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Click </yellow><gray>para ver pagina anterior.</gray>'

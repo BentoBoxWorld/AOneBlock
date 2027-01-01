@@ -9,7 +9,8 @@ protection:
       name: Magic Block Protection
       description: |-
         <aqua>Rank that can break the magic
-        block if they can break blocks.</aqua>
+        block, even if they cannot
+        break other blocks.</aqua>
       hint: "<red>Your rank cannot break the magic block!</red>"
     START_SAFETY:
       name: Starting Safety
@@ -98,7 +99,7 @@ aoneblock:
           cancel-word: "cancel"
     count:
       description: show the block count and phase
-      info: "<green>You are on block </green><aqua>[number] in the </aqua><green>[name] phase</green>"
+      info: "<green>You are on block </green><aqua>[number]</aqua><green> in the </green><aqua>[name]</aqua><green> phase</green>"
     info:
       count: "<green>Island is on block </green><aqua>[number] </aqua><green>in the </green><aqua>[name] </aqua><green>phase. Lifetime count </green><aqua>[lifetime] </aqua><green>.</green>"
     phases:
@@ -165,6 +166,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         # Replaces text with [starting-block]
         starting-block: "<gray>Starts after breaking </gray><yellow>[number] blocks.</yellow>"
         # Replaces text with [biome]
@@ -180,6 +182,9 @@ aoneblock:
         # Replaces text with [blocks]
         blocks-prefix: '<gray>Blocks in phase - </gray>'
         blocks: '<yellow>[name], </yellow>'
+        # Replaces text with [mobs]
+        mobs-prefix: '<gray>Mobs in phase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: "<yellow>Click </yellow><gray>to view previous page.</gray>"

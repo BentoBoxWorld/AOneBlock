@@ -4,8 +4,8 @@ protection:
       name: Ochrana Kouzelného Bloku
       description: |-
         <aqua>Hodnost, která může rozbít
-        kouzelný blok, pokud
-        dokáže rozbíjet bloky.</aqua>
+        kouzelný blok, i když nemůže
+        rozbíjet jiné bloky.</aqua>
       hint: "<red>Vaše hodnost nemůže rozbít kouzelný blok!</red>"
     START_SAFETY:
       name: Počáteční Bezpečnost
@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Podívejte se do konzoly pro zprávu</green>'
     count:
       description: zobrazit počet bloků a fázi
-      info: '<green>Jste na bloku </green><aqua>[number] ve fázi </aqua><green>[name]</green>'
+      info: '<green>Jste na bloku </green><aqua>[number]</aqua><green> ve fázi </green><aqua>[name]</aqua>'
     info:
       count: 'Ostrov <green>je na bloku </green><aqua>[number]</aqua><green> ve fázi </green><aqua>[name] </aqua><green>. Počet doživotí </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:
@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>Vyžaduje oprávnění `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Bloků ve fázi -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobové ve fázi - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Klepnutím na </yellow><gray>zobrazíte předchozí stránku.</gray>'

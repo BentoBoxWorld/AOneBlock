@@ -3,9 +3,9 @@ protection:
     MAGIC_BLOCK:
       name: Perlindungan Blok Ajaib
       description: |-
-        <aqua>Pangkat yang dapat
-        menghancurkan blok ajaib
-        jika mereka dapat menghancurkan blok.</aqua>
+        <aqua>Pangkat yang dapat menghancurkan
+        blok ajaib, meskipun tidak dapat
+        menghancurkan blok lain.</aqua>
       hint: "<red>Pangkatmu tidak dapat menghancurkan blok ajaib!</red>"
     START_SAFETY:
       name: Keamanan Awal
@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Lihat konsol untuk laporannya</green>'
     count:
       description: perlihatkan jumlah blok dan fase
-      info: '<green>Anda berada di blok </green><aqua>[number] dalam fase </aqua><green>[name]</green>'
+      info: '<green>Anda berada di blok </green><aqua>[number]</aqua><green> dalam fase </green><aqua>[name]</aqua>'
     info:
       count: '<green>Pulau ada di blok </green><aqua>[number] </aqua><green>dalam fase </green><aqua>[name]. </aqua>'
     phases:
@@ -114,6 +114,7 @@ aoneblock:
           [level]
           [permission]
           [blocks]
+          [mobs]
         starting-block: '<gray>Dimulai setelah melanggar </gray><yellow>blok [number].</yellow>'
         biome: '<gray>Biome: </gray><yellow>[biome]</yellow>'
         bank: '<gray>Membutuhkan </gray><yellow>$[number] </yellow><gray>di rekening bank.</gray>'
@@ -122,6 +123,8 @@ aoneblock:
         permission: '<gray>Membutuhkan izin </gray><yellow>`[permission]`.</yellow>'
         blocks-prefix: '<gray>Blok dalam fase -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mob dalam fase - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Klik </yellow><gray>untuk melihat halaman sebelumnya.</gray>'

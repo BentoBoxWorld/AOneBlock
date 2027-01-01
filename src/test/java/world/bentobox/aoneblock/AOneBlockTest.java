@@ -7,7 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -294,5 +296,25 @@ public class AOneBlockTest extends CommonTestSetup {
     @Test
     void testGetHoloListener() {
         assertNull(addon.getHoloListener());
+    }
+
+    /**
+     * The magic block has a flag of its own; no other block does.
+     */
+    @Test
+    void testGetBreakFlag() {
+        AOneBlock spy = spy(addon);
+        doReturn(true).when(spy).inWorld(any(org.bukkit.Location.class));
+        doReturn(im).when(spy).getIslands();
+        org.bukkit.Location magicBlock = mock(org.bukkit.Location.class);
+        org.bukkit.Location other = mock(org.bukkit.Location.class);
+        when(im.getIslandAt(any())).thenReturn(java.util.Optional.of(island));
+        when(island.getCenter()).thenReturn(magicBlock);
+
+        assertEquals(java.util.Optional.of(spy.MAGIC_BLOCK), spy.getBreakFlag(magicBlock));
+        assertTrue(spy.getBreakFlag(other).isEmpty());
+
+        doReturn(false).when(spy).inWorld(any(org.bukkit.Location.class));
+        assertTrue(spy.getBreakFlag(magicBlock).isEmpty());
     }
 }

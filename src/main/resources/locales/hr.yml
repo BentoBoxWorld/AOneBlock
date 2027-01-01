@@ -4,8 +4,8 @@ protection:
       name: Zaštita Magičnog Bloka
       description: |-
         <aqua>Rang koji može razbiti
-        magični blok, ako
-        može razbiti blokove.</aqua>
+        magični blok, čak i ako ne
+        može razbiti druge blokove.</aqua>
       hint: "<red>Vaš rang ne može razbiti magični blok!</red>"
     START_SAFETY:
       name: Početna Sigurnost
@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Pogledajte konzolu za izvješće</green>'
     count:
       description: prikazuju broj i fazu bloka
-      info: '<green>Nalazite se na bloku </green><aqua>[number] u fazi </aqua><green>[name]</green>'
+      info: '<green>Nalazite se na bloku </green><aqua>[number]</aqua><green> u fazi </green><aqua>[name]</aqua>'
     info:
       count: '<green>Otok je u bloku </green><aqua>[number]</aqua><green> u </green><aqua>[name] </aqua><green>fazi. Životni vijek </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:
@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>Zahtijeva dozvolu `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: '<gray>Blokovi u fazi -</gray>'
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Mobovi u fazi - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Kliknite </yellow><gray>za pregled prethodne stranice.</gray>'

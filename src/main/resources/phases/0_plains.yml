@@ -80,6 +80,9 @@
 '0':
   # Display name of the phase. Shown in the phases GUI, the boss bar, logs and
   # the [phase] command placeholder.
+  # It can have colors, e.g. "<green><bold>Plains" or "&a&lPlains". Players see
+  # them in the title, the phases GUI, the boss bar, the action bar and chat.
+  # Logs, commands and placeholders use the name without colors.
   name: Plains
 
   # Icon in the Phases GUI. Uses the BentoBox ItemParser:

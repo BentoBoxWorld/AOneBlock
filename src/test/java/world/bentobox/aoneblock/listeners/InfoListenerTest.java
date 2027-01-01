@@ -20,6 +20,7 @@ import org.mockito.Mock;
 import world.bentobox.aoneblock.AOneBlock;
 import world.bentobox.aoneblock.CommonTestSetup;
 import world.bentobox.aoneblock.dataobjects.OneBlockIslands;
+import world.bentobox.aoneblock.oneblocks.OneBlocksManager;
 import world.bentobox.bentobox.api.addons.Addon;
 import world.bentobox.bentobox.api.events.island.IslandInfoEvent;
 import world.bentobox.bentobox.api.user.User;
@@ -38,6 +39,8 @@ public class InfoListenerTest extends CommonTestSetup {
     private InfoListener il;
     @Mock
     private @NonNull OneBlockIslands is;
+    @Mock
+    private OneBlocksManager obm;
     
     private static final UUID ID = UUID.randomUUID();
 
@@ -58,7 +61,8 @@ public class InfoListenerTest extends CommonTestSetup {
         when(addon.getOneBlocksIsland(island)).thenReturn(is);
         when(is.getBlockNumber()).thenReturn(400);
         when(is.getLifetime()).thenReturn(900L);
-        when(is.getPhaseName()).thenReturn("Googy");
+        when(addon.getOneBlockManager()).thenReturn(obm);
+        when(obm.getPhaseDisplayName(is)).thenReturn("<green>Googy");
             
         when(addon.getOverWorld()).thenReturn(world);
         // Player

@@ -4,8 +4,8 @@ protection:
       name: Захист Магічного Блоку
       description: |-
         <aqua>Ранг, який може зламати
-        магічний блок, якщо
-        може ламати блоки.</aqua>
+        магічний блок, навіть якщо не
+        може ламати інші блоки.</aqua>
       hint: "<red>Ваш ранг не може зламати магічний блок!</red>"
     START_SAFETY:
       name: Початкова Безпека
@@ -59,7 +59,7 @@ aoneblock:
         see-console: '<green>Дивіться консоль для звіту</green>'
     count:
       description: показати кількість блоків і фазу
-      info: '<green>Ви знаходитесь у блоці </green><aqua>[number] у фазі </aqua><green>[name].</green>'
+      info: '<green>Ви знаходитесь у блоці </green><aqua>[number]</aqua><green> у фазі </green><aqua>[name]</aqua><green>.</green>'
     info:
       count: '<green>Острів знаходиться на блоці </green><aqua>[number]</aqua><green> у фазі </green><aqua>[name] </aqua><green>. Підрахунок тривалості життя </green><aqua>[lifetime] </aqua><green>.</green>'
     phases:
@@ -121,6 +121,8 @@ aoneblock:
         permission: '<gray>Потрібен дозвіл `</gray><yellow>[permission]</yellow><gray>`.</gray>'
         blocks-prefix: Блоки по фазі -
         blocks: '<yellow>[name], </yellow>'
+        mobs-prefix: '<gray>Моби по фазі - </gray>'
+        mobs: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
       click-to-previous: '<yellow>Натисніть </yellow><gray>, щоб переглянути попередню сторінку.</gray>'
