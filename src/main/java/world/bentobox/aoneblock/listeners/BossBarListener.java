@@ -216,7 +216,7 @@ public class BossBarListener implements Listener {
         int done = phaseBlocks - numBlocksToGo;
         String translation = user.getTranslation("aoneblock.actionbar.status", "[togo]",
                 String.valueOf(numBlocksToGo), "[total]", String.valueOf(phaseBlocks), "[done]", String.valueOf(done),
-                "[phase-name]", obi.getPhaseName(), "[percent-done]",
+                "[phase-name]", addon.getOneBlockManager().getPhaseDisplayName(obi), "[percent-done]",
                 Math.round(addon.getOneBlockManager().getPercentageDone(obi)) + "%");
         // Send
         Component comp = bukkitToAdventure(translation);
@@ -285,7 +285,7 @@ public class BossBarListener implements Listener {
         int done = phaseBlocks - numBlocksToGo;
         String translation = user.getTranslationOrNothing("aoneblock.bossbar.status", "[togo]",
                 String.valueOf(numBlocksToGo), "[total]", String.valueOf(phaseBlocks), "[done]", String.valueOf(done),
-                "[phase-name]", obi.getPhaseName(), "[percent-done]",
+                "[phase-name]", addon.getOneBlockManager().getPhaseDisplayName(obi), "[percent-done]",
                 Math.round(addon.getOneBlockManager().getPercentageDone(obi)) + "%");
         bar.setTitle(translation);
         // Add to user if they don't have it already

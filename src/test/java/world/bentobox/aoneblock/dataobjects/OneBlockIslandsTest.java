@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Queue;
+import java.util.Set;
 import java.util.UUID;
 
 import org.bukkit.entity.EntityType;
@@ -60,6 +61,20 @@ public class OneBlockIslandsTest extends CommonTestSetup {
     void testSetPhaseName() {
         obi.setPhaseName("test");
         assertEquals("test", obi.getPhaseName());
+    }
+
+    /**
+     * Test method for {@link world.bentobox.aoneblock.dataobjects.OneBlockIslands#stripPhaseNameFormatting()}.
+     */
+    @Test
+    void testStripPhaseNameFormatting() {
+        obi.setPhaseName("&aPlains");
+        obi.setFinalePending("&aPlains");
+        obi.getDefeatedFinales().add("&bWinter");
+        obi.stripPhaseNameFormatting();
+        assertEquals("Plains", obi.getPhaseName());
+        assertEquals("Plains", obi.getFinalePending());
+        assertEquals(Set.of("Winter"), obi.getDefeatedFinales());
     }
 
     /**

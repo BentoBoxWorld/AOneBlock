@@ -39,7 +39,7 @@ public class InfoListener implements Listener {
             return;
         }
         user.sendMessage("aoneblock.commands.info.count", TextVariables.NUMBER, String.valueOf(is.getBlockNumber()), 
-                TextVariables.NAME, is.getPhaseName(),
+                TextVariables.NAME, addon.getOneBlockManager().getPhaseDisplayName(is),
                 "[lifetime]", String.valueOf(is.getLifetime())
                 );
         

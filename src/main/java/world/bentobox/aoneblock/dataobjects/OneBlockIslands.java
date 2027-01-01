@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import java.util.Set;
 import java.util.List;
 import java.util.Queue;
+import java.util.stream.Collectors;
 
 import org.bukkit.entity.EntityType;
 import org.eclipse.jdt.annotation.NonNull;
@@ -12,6 +13,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import com.google.gson.annotations.Expose;
 
 import world.bentobox.aoneblock.oneblocks.OneBlockObject;
+import world.bentobox.aoneblock.oneblocks.OneBlockPhase;
 import world.bentobox.aoneblock.oneblocks.customblock.MobCustomBlock;
 import world.bentobox.bentobox.database.objects.DataObject;
 import world.bentobox.bentobox.database.objects.Table;
@@ -84,6 +86,19 @@ public class OneBlockIslands implements DataObject {
      */
     public void setPhaseName(String phaseName) {
         this.phaseName = phaseName;
+    }
+
+    /**
+     * Phase names used to be stored with their color codes. Remove them so that they match the
+     * names of the phases.
+     */
+    public void stripPhaseNameFormatting() {
+        phaseName = OneBlockPhase.stripFormatting(phaseName);
+        finalePending = OneBlockPhase.stripFormatting(finalePending);
+        if (defeatedFinales != null) {
+            defeatedFinales = defeatedFinales.stream().map(OneBlockPhase::stripFormatting)
+                    .collect(Collectors.toCollection(HashSet::new));
+        }
     }
 
     public OneBlockIslands(String uniqueId) {

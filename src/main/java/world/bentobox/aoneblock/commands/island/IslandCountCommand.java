@@ -45,7 +45,7 @@ public class IslandCountCommand extends CompositeCommand {
     public boolean execute(User user, String label, List<String> args) {
         getIslands().getProtectedIslandAt(Objects.requireNonNull(user.getLocation())).ifPresent(island -> {
             OneBlockIslands i = addon.getOneBlocksIsland(island);
-            user.sendMessage("aoneblock.commands.count.info", TextVariables.NUMBER, String.valueOf(i.getBlockNumber()), TextVariables.NAME, i.getPhaseName());
+            user.sendMessage("aoneblock.commands.count.info", TextVariables.NUMBER, String.valueOf(i.getBlockNumber()), TextVariables.NAME, addon.getOneBlockManager().getPhaseDisplayName(i));
         });
         return true;
     }

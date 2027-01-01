@@ -1073,7 +1073,9 @@ public class BlockListener extends FlagListener implements Listener {
      * @return list of oneblock islands
      */
     public List<OneBlockIslands> getAllIslands() {
-        return handler.loadObjects();
+        List<OneBlockIslands> islands = handler.loadObjects();
+        islands.forEach(OneBlockIslands::stripPhaseNameFormatting);
+        return islands;
     }
 
     /**
@@ -1087,6 +1089,7 @@ public class BlockListener extends FlagListener implements Listener {
         if (handler.objectExists(uniqueId)) {
             OneBlockIslands island = handler.loadObject(uniqueId);
             if (island != null) {
+                island.stripPhaseNameFormatting();
                 // Add to cache
                 cache.put(island.getUniqueId(), island);
                 return island;

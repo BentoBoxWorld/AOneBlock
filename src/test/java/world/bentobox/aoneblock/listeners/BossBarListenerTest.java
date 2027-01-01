@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
@@ -13,6 +14,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.Collections;
+import java.util.List;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -21,6 +23,7 @@ import org.bukkit.boss.BossBar;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 
 import net.kyori.adventure.text.Component;
@@ -139,6 +142,55 @@ public class BossBarListenerTest extends CommonTestSetup {
         when(island.isAllowed(addon.ONEBLOCK_BOSSBAR)).thenReturn(true);
         fireMagicBlockEvent();
         verify(bossBar).addPlayer(mockPlayer);
+    }
+
+    /**
+     * The action bar shows the colors of the phase name
+     */
+    @Test
+    void testActionBarColoredPhaseName() {
+        when(lm.get(any(), eq("aoneblock.actionbar.status"))).thenReturn("[phase-name]");
+        when(obm.getPhaseDisplayName(obi)).thenReturn("<green>Plains");
+        when(island.isAllowed(addon.ONEBLOCK_ACTIONBAR)).thenReturn(true);
+        fireMagicBlockEvent();
+        ArgumentCaptor<Component> captor = ArgumentCaptor.forClass(Component.class);
+        verify(mockPlayer).sendActionBar(captor.capture());
+        assertEquals("§aPlains", legacy(captor.getValue()));
+    }
+
+    /**
+     * The boss bar shows the colors of the phase name
+     */
+    @Test
+    void testBossBarColoredPhaseName() {
+        when(lm.get(any(), eq("aoneblock.bossbar.status"))).thenReturn("[phase-name]");
+        when(obm.getPhaseDisplayName(obi)).thenReturn("<green>Plains");
+        when(island.isAllowed(addon.ONEBLOCK_BOSSBAR)).thenReturn(true);
+        fireMagicBlockEvent();
+        verify(bossBar).setTitle("§aPlains");
+    }
+
+    /**
+     * A reset in the phase name must not leave closing tags of the translation as text
+     */
+    @Test
+    void testPhaseNameWithReset() {
+        when(island.isAllowed(addon.ONEBLOCK_ACTIONBAR)).thenReturn(true);
+        OneBlockPhase phase = new OneBlockPhase("0");
+        for (String name : List.of("&a&lPlains&r", "<reset>Plains", "<green>Plains<reset>", "&aPlains")) {
+            phase.setDisplayName(name);
+            when(obm.getPhaseDisplayName(obi)).thenReturn(phase.getTranslationName());
+            for (String text : List.of("<aqua>[phase-name]</aqua><green>!</green>",
+                    "<white><bold>[phase-name]</bold></white><green>!</green>")) {
+                when(lm.get(any(), eq("aoneblock.actionbar.status"))).thenReturn(text);
+                fireMagicBlockEvent();
+            }
+        }
+        ArgumentCaptor<Component> captor = ArgumentCaptor.forClass(Component.class);
+        verify(mockPlayer, times(8)).sendActionBar(captor.capture());
+        for (Component c : captor.getAllValues()) {
+            assertEquals("Plains!", PlainTextComponentSerializer.plainText().serialize(c));
+        }
     }
 
     /**

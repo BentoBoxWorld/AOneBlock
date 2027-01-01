@@ -129,6 +129,7 @@ class BlockListenerTest2 extends CommonTestSetup {
     private Block magicBlock;
 
     private MockedStatic<DatabaseSetup> mockDb;
+    private AbstractDatabaseHandler<Object> handler;
 
     /**
      */
@@ -143,6 +144,7 @@ class BlockListenerTest2 extends CommonTestSetup {
         DatabaseSetup dbSetup = mock(DatabaseSetup.class);
         mockDb.when(DatabaseSetup::getDatabase).thenReturn(dbSetup);
         when(dbSetup.getHandler(any())).thenReturn(h);
+        handler = h;
         when(h.saveObject(any())).thenReturn(CompletableFuture.completedFuture(true));
 
         // Addon
@@ -1338,4 +1340,14 @@ class BlockListenerTest2 extends CommonTestSetup {
         assertTrue(future.get());
     }
 
+    /**
+     * Test method for {@link world.bentobox.aoneblock.listeners.BlockListener#getAllIslands()}.
+     */
+    @Test
+    void testGetAllIslandsPlainPhaseNames() throws Exception {
+        OneBlockIslands saved = new OneBlockIslands(UUID.randomUUID().toString());
+        saved.setPhaseName("&aPlains");
+        when(handler.loadObjects()).thenReturn(List.of(saved));
+        assertEquals("Plains", bl.getAllIslands().getFirst().getPhaseName());
+    }
 }

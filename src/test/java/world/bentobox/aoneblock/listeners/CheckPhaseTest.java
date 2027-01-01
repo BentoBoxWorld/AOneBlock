@@ -24,6 +24,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
 
 import world.bentobox.aoneblock.AOneBlock;
@@ -157,6 +158,24 @@ public class CheckPhaseTest extends CommonTestSetup {
         verify(mockPlayer).showTitle(titleCaptor.capture());
         assertEquals(Component.text("Next Phase"), titleCaptor.getValue().title());
 
+    }
+
+    /**
+     * The title shows the colors of the phase name, but they are not stored with the island
+     */
+    @Test
+    void testSetNewPhaseColoredName() {
+        is = new OneBlockIslands(UUID.randomUUID().toString());
+        phase = new OneBlockPhase("500");
+        phase.setPhaseName("Next Phase");
+        phase.setDisplayName("<green>Next Phase");
+
+        bl.setNewPhase(mockPlayer, island, is, phase);
+
+        assertEquals("Next Phase", is.getPhaseName());
+        ArgumentCaptor<Title> titleCaptor = ArgumentCaptor.forClass(Title.class);
+        verify(mockPlayer).showTitle(titleCaptor.capture());
+        assertEquals(Component.text("Next Phase", NamedTextColor.GREEN), titleCaptor.getValue().title());
     }
 
     /**
