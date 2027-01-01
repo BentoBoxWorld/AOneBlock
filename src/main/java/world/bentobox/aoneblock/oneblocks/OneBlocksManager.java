@@ -1762,7 +1762,10 @@ public class OneBlocksManager {
      */
     @NonNull
     public String getPhaseDisplayName(@NonNull OneBlockIslands obi) {
-        return getPhase(obi.getPhaseName()).map(OneBlockPhase::getTranslationName).orElse(obi.getPhaseName());
+        String phaseName = obi.getPhaseName();
+        OneBlockPhase phase = getPhase(phaseName).orElse(null);
+        String translationName = phase == null ? null : phase.getTranslationName();
+        return translationName == null ? phaseName : translationName;
     }
 
     /**
